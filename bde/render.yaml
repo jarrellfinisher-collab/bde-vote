@@ -3,6 +3,7 @@
 services:
   - type: web
     name: bde-vote
+    rootDir: bde
     runtime: python
     plan: free
     region: frankfurt
