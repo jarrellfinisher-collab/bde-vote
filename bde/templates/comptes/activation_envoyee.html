@@ -1,0 +1,4 @@
+{% extends 'comptes/auth_layout.html' %}{% block titre %}Vérifiez vos e-mails{% endblock %}
+{% block formulaire %}<h1 class="h3">Vérifiez votre boîte e-mail</h1>
+<p class="text-secondary">Si les informations saisies correspondent à un compte, un e-mail contenant un lien d'activation vient d'être envoyé. Regardez aussi dans vos courriers indésirables. Le lien est valable plusieurs jours.</p>
+<a class="btn btn-outline-primary" href="{% url 'comptes:connexion' %}">Retour à la connexion</a>{% endblock %}

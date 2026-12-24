@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% block titre %}{{ c.nom }}{% endblock %}
+{% block contenu %}
+<div class="titre-page"><div class="d-flex flex-wrap align-items-center gap-4">
+  {% if c.logo %}<img class="logo-liste grand" src="{% url 'campagnes:logo' c.pk %}" alt="Logo de {{ c.nom }}">{% else %}<span class="marque-liste grande" aria-hidden="true">{{ c.nom|slice:":1"|upper }}</span>{% endif %}
+  <div><p class="etiquette-section">{{ c.election.titre }}</p><h1 class="mb-1">{{ c.nom }}</h1>
+    {% if c.slogan %}<p class="fs-5 text-secondary mb-1">« {{ c.slogan }} »</p>{% endif %}
+    <p class="small text-secondary mb-0">Directeur de campagne : {{ c.directeur.nom_complet }}</p>
+    {% if est_admin or est_proprietaire %}<p class="mt-2 mb-0"><span class="badge text-bg-{{ c.badge }}">Candidature : {{ c.get_statut_display }}</span>
+      {% if programme %}<span class="badge text-bg-{{ programme.badge }}">Programme : {{ programme.get_statut_display }}</span>{% endif %}</p>{% endif %}
+  </div></div></div>
+{% if est_admin or est_proprietaire %}
+  {% if c.motif_refus %}<div class="alert alert-danger"><strong>Motif du refus :</strong> {{ c.motif_refus }}</div>{% endif %}
+  {% if programme.commentaire_admin %}<div class="alert alert-warning"><strong>Correction demandée :</strong> {{ programme.commentaire_admin }}</div>{% endif %}
+{% endif %}
+
+<div class="row gy-5 gx-lg-5"><div class="col-lg-8">
+<section class="bloc"><h2>Programme</h2>
+{% if programme_visible %}
+  {% if programme.resume %}<p class="texte-libre">{{ programme.resume }}</p>{% endif %}
+  {% if programme.axes_liste %}<h3 class="h5 mt-4 mb-2">Les grands axes</h3><ol class="axes">{% for a in programme.axes_liste %}<li><span>{{ a }}</span></li>{% endfor %}</ol>{% endif %}
+  {% if programme.document %}<p class="mt-4 mb-0"><a class="btn btn-outline-primary" href="{% url 'campagnes:document' c.pk %}">Télécharger le programme complet (PDF)</a></p>{% endif %}
+{% else %}<p class="text-secondary mb-0">Le programme sera visible après sa validation par l'administration.</p>{% endif %}
+</section></div>
+<div class="col-lg-4">{% if c.membres.all %}<section class="bloc"><h2>L'équipe</h2><ul class="membres">
+{% for m in c.membres.all %}<li><strong>{{ m.nom_complet }}</strong>{% if m.poste %}<br><span class="small text-secondary">{{ m.poste }}</span>{% endif %}</li>{% endfor %}</ul></section>{% endif %}</div></div>
+
+{% if est_proprietaire %}
+<section class="bloc"><h2>Espace directeur de campagne</h2>
+{% if modifiable %}<div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" href="{% url 'campagnes:fiche' c.pk %}">Modifier la fiche et les membres</a>
+  <a class="btn btn-primary" href="{% url 'campagnes:programme' c.pk %}">Rédiger / soumettre le programme</a></div>
+{% else %}<p class="text-secondary mb-0">Fiche et programme verrouillés : le vote est ouvert ou sur le point de l'être.</p>{% endif %}</section>{% endif %}
+
+{% if est_admin and modifiable %}
+<section class="bloc"><h2>Validation (administrateur)</h2>
+  <div class="row gy-5 gx-lg-5">
+    <div class="col-md-6"><h3 class="h5">Candidature</h3>
+      <form method="post" action="{% url 'campagnes:gerer' c.pk %}" class="mb-3">{% csrf_token %}<input type="hidden" name="action" value="valider"><button class="btn btn-success">Valider la candidature</button></form>
+      <form method="post" action="{% url 'campagnes:gerer' c.pk %}">{% csrf_token %}<input type="hidden" name="action" value="refuser">
+        <label class="form-label" for="motif">Motif du refus</label><input id="motif" class="form-control mb-2" name="texte" maxlength="500"><button class="btn btn-outline-danger">Refuser</button></form></div>
+    <div class="col-md-6"><h3 class="h5">Programme</h3>
+      <form method="post" action="{% url 'campagnes:gerer' c.pk %}" class="mb-3">{% csrf_token %}<input type="hidden" name="action" value="prog_valider"><button class="btn btn-success">Valider le programme</button></form>
+      <form method="post" action="{% url 'campagnes:gerer' c.pk %}">{% csrf_token %}<input type="hidden" name="action" value="prog_corriger">
+        <label class="form-label" for="corr">Corrections demandées</label><input id="corr" class="form-control mb-2" name="texte" maxlength="500"><button class="btn btn-outline-warning">Demander une correction</button></form></div>
+  </div></section>
+{% endif %}
+<p>{% if est_admin %}<a href="{% url 'elections:detail' c.election.pk %}">← Retour à l'élection</a>{% else %}<a href="{% url 'accueil' %}">← Mon espace</a>{% endif %}</p>
+{% endblock %}

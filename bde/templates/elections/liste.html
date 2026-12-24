@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block titre %}Élections{% endblock %}
+{% block contenu %}
+<div class="titre-page d-flex flex-wrap justify-content-between align-items-end gap-3"><div><p class="etiquette-section">Administration</p><h1 class="mb-0">Élections</h1></div>
+<a class="btn btn-primary" href="{% url 'elections:creer' %}">Nouvelle élection</a></div>
+{% if totaux %}<div class="chiffres-cles mb-5">
+  <div><div class="valeur">{{ totaux.elections }}</div><div class="legende">Élection{{ totaux.elections|pluralize }}</div></div>
+  <div><div class="valeur">{{ totaux.en_cours }}</div><div class="legende">Vote{{ totaux.en_cours|pluralize }} ouvert{{ totaux.en_cours|pluralize }}</div></div>
+  <div><div class="valeur">{{ totaux.inscrits }}</div><div class="legende">Inscriptions</div></div>
+  <div><div class="valeur">{{ totaux.votes }}</div><div class="legende">Participations</div></div></div>{% endif %}
+{% if elections %}
+<div class="table-responsive table-carte"><table class="table table-empile table-hover align-middle">
+<thead><tr><th>Élection</th><th>Avancement</th><th>Période de vote</th><th class="text-end">Listes</th><th class="text-end">Inscrits</th><th></th></tr></thead><tbody>
+{% for e in elections %}<tr>
+<td data-label="Élection"><div class="fw-bold">{{ e.titre }}</div><div class="small text-secondary">Année {{ e.annee_universitaire }}</div></td>
+<td data-label="Avancement"><span class="badge text-bg-{{ e.badge }}">{{ e.get_statut_display }}</span><div class="small text-secondary mt-1">{{ e.etape_libelle }}</div></td>
+<td class="small" data-label="Période de vote">{{ e.debut_vote|date:"d/m/Y H:i" }}<br>→ {{ e.fin_vote|date:"d/m/Y H:i" }}</td>
+<td class="text-end chiffre" data-label="Listes">{{ e.nb_listes }}</td><td class="text-end chiffre" data-label="Inscrits">{{ e.nb_inscrits }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'elections:detail' e.pk %}">Ouvrir</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="vide"><h2>Aucune élection pour le moment</h2>
+<p class="text-secondary mb-0">Une élection se prépare en trois temps :</p>
+<ol><li>Créer l'élection et fixer son calendrier.</li><li>Importer la liste électorale (CSV ou Excel).</li><li>Enregistrer les listes candidates et valider leurs programmes.</li></ol>
+<a class="btn btn-primary btn-lg" href="{% url 'elections:creer' %}">Créer la première élection</a></div>{% endif %}
+{% endblock %}

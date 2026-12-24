@@ -1,0 +1,32 @@
+# Déploiement « Blueprint » Render : site gratuit + base PostgreSQL externe (Neon).
+# Guide complet : docs/DEPLOIEMENT_RENDER_NEON.md
+services:
+  - type: web
+    name: bde-vote
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: bash build.sh
+    startCommand: gunicorn -c gunicorn.conf.py bde_vote.wsgi
+    healthCheckPath: /hors-ligne/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL          # à coller dans le tableau de bord Render (chaîne de connexion Neon)
+        sync: false
+      - key: DJANGO_BEHIND_PROXY
+        value: "True"
+      - key: GUNICORN_WORKERS
+        value: "2"
+      - key: BDE_DEMO              # site de démonstration (comptes publics) : "False" pour un site réel
+        value: "True"
+      - key: BDE_2FA_ADMIN         # désactivée pour la démo : le mot de passe administrateur est public
+        value: "False"
+      - key: BDE_NOM
+        value: Bureau des Étudiants
+      - key: BDE_ETABLISSEMENT
+        value: Votre établissement

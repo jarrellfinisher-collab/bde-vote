@@ -1,0 +1,2 @@
+{% if election.echeance %}<div class="{{ classe }}"><div class="small {{ classe_petit }}">{{ election.echeance.libelle }}</div>
+<div class="compte" data-countdown="{{ election.echeance.cible|date:'c' }}">{{ election.echeance.cible|date:"d/m/Y H:i" }}</div></div>{% endif %}

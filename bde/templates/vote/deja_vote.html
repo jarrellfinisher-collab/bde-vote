@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block titre %}Vote enregistré{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }}</p><h1 class="mb-0">Votre vote est enregistré</h1></div>
+{% include "_etapes_vote.html" with etape=3 %}
+<div class="row"><div class="col-lg-7">
+<p class="text-secondary">Merci pour votre participation. Votre choix reste secret : rien ne permet de le relier à votre identité.</p>
+<a class="btn btn-primary" href="{% url 'accueil' %}">Retour à mon espace</a></div></div>
+{% endblock %}

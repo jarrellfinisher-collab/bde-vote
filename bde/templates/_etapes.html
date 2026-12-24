@@ -1,0 +1,5 @@
+<ol class="etapes {% if claire %}etapes-claire{% endif %}" aria-label="Étapes du scrutin">
+{% for e in election.etapes %}
+  <li class="etape {{ e.etat }}"{% if e.etat == 'actif' %} aria-current="step"{% endif %}><span class="pastille" aria-hidden="true">{% if e.etat == 'fait' %}✓{% else %}{{ forloop.counter }}{% endif %}</span>{{ e.libelle }}</li>
+{% endfor %}
+</ol>

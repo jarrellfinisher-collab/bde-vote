@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block titre %}Introuvable{% endblock %}
+{% block contenu %}<p class="etiquette-section">Erreur 404</p><h1 class="mb-3">Page introuvable</h1>
+<a class="btn btn-primary" href="{% url 'accueil' %}">Retour à l'accueil</a>{% endblock %}

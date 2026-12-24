@@ -1,0 +1,11 @@
+{% extends 'comptes/auth_layout.html' %}{% block titre %}Créer mon compte{% endblock %}
+{% block marque_titre %}Activez votre compte électeur{% endblock %}
+{% block marque_texte %}Votre inscription sur la liste électorale est faite par l'administration. Il ne vous reste qu'à activer votre compte.{% endblock %}
+{% block formulaire %}
+<h1 class="h3 mb-1">Créer mon compte</h1>
+<p class="text-secondary mb-3">Saisissez votre matricule et l'adresse e-mail communiquée à l'administration. Un lien d'activation vous sera envoyé pour choisir votre mot de passe.</p>
+<div class="alert alert-info small">Seuls les étudiants présents sur la liste électorale peuvent activer un compte. La réponse est identique dans tous les cas : si vos informations sont correctes, vous recevrez l'e-mail.</div>
+<form method="post" novalidate>{% csrf_token %}{% include '_champs.html' %}
+  <button class="btn btn-primary btn-lg w-100">Recevoir mon lien d'activation</button></form>
+<hr class="my-4"><p class="mb-0">Déjà activé ? <a class="fw-bold" href="{% url 'comptes:connexion' %}">Se connecter</a></p>
+{% endblock %}

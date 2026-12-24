@@ -1,0 +1,14 @@
+{% extends 'comptes/auth_layout.html' %}{% block titre %}Activer la double authentification{% endblock %}
+{% block marque_titre %}Protégez le compte administrateur{% endblock %}
+{% block marque_texte %}Le compte administrateur pilote le scrutin : il exige un second facteur en plus du mot de passe.{% endblock %}
+{% block formulaire %}
+<h1 class="h3 mb-3">Activer la double authentification</h1>
+<ol class="mb-3">
+  <li>Installez une application d'authentification (Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP…).</li>
+  <li>Scannez ce QR code, ou saisissez la clé manuellement.</li>
+  <li>Entrez le code à 6 chiffres affiché par l'application.</li>
+</ol>
+<div class="text-center mb-3"><img src="{{ qr }}" alt="QR code de configuration" width="220" height="220"></div>
+<p class="small text-secondary">Clé manuelle : <span class="lien-acces fw-bold">{{ cle }}</span></p>
+<form method="post" novalidate>{% csrf_token %}{% include '_champs.html' %}<button class="btn btn-primary btn-lg w-100">Activer</button></form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block titre %}Vote fermé{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }}</p><h1 class="mb-0">Le vote n'est pas ouvert</h1></div>
+<div class="row"><div class="col-lg-7">
+<p class="text-secondary">Le vote est possible du {{ election.debut_vote|date:"d/m/Y H:i" }} au {{ election.fin_vote|date:"d/m/Y H:i" }}, une fois ouvert par l'administration.</p>
+{% include '_echeance.html' with election=election classe="mb-4" classe_petit="text-secondary" %}
+<a class="btn btn-primary" href="{% url 'accueil' %}">Retour à mon espace</a></div></div>
+{% endblock %}

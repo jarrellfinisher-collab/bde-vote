@@ -1,0 +1,17 @@
+# Secrets et configuration locale : ne JAMAIS publier
+.env
+.env.*
+!.env.example
+
+# Données et fichiers générés
+db.sqlite3
+media/
+staticfiles/
+sauvegardes/
+*.enc
+
+# Python / outils
+__pycache__/
+*.pyc
+.venv/
+node_modules/

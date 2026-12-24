@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block titre %}Accès refusé{% endblock %}
+{% block contenu %}<p class="etiquette-section">Erreur 403</p><h1 class="mb-3">Accès refusé</h1>
+<p class="text-secondary">Vous n'avez pas le droit d'accéder à cette page, ou les résultats ne sont pas encore disponibles.</p>
+<a class="btn btn-primary" href="{% url 'accueil' %}">Retour à l'accueil</a>{% endblock %}

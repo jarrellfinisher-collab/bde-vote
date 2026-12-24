@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block titre %}Résultats{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }} · {{ election.get_statut_display }}{% if election.statut == 'clos' %} · visible uniquement par l'administrateur{% endif %}</p><h1 class="mb-0">Résultats</h1></div>
+<div class="stat-ligne mb-5"><div><div class="chiffre chiffre-grand">{{ r.inscrits }}</div><div class="etiquette">Inscrits</div></div>
+  <div><div class="chiffre chiffre-grand">{{ r.votants }}</div><div class="etiquette">Votants</div></div>
+  <div><div class="chiffre chiffre-grand">{{ r.participation }} %</div><div class="etiquette">Participation</div></div></div>
+{% if r.gagnantes %}<div class="bande-resultat"><p class="etiquette-section">{% if r.egalite %}Égalité en tête{% else %}Liste arrivée en tête{% endif %}</p>
+<p class="nom mb-0">{% for g in r.gagnantes %}{{ g.nom }}{% if not forloop.last %} · {% endif %}{% endfor %}</p></div>{% endif %}
+<div class="table-responsive table-carte"><table class="table table-empile align-middle"><thead><tr><th>Liste</th><th class="text-end">Voix</th><th class="text-end">% des votants</th><th class="w-25"></th></tr></thead><tbody>
+{% for l in r.lignes %}<tr><td class="fw-bold" data-label="Liste">{{ l.candidature.nom }}</td><td class="text-end chiffre" data-label="Voix">{{ l.voix }}</td><td class="text-end chiffre" data-label="% des votants">{{ l.pct }} %</td>
+<td><progress class="barre{% if l.candidature in r.gagnantes %} en-tete{% endif %}" value="{{ l.voix }}" max="{% if r.votants %}{{ r.votants }}{% else %}1{% endif %}" aria-label="{{ l.candidature.nom }}"></progress></td></tr>{% endfor %}
+<tr><td class="fw-bold" data-label="Liste">Vote blanc</td><td class="text-end chiffre" data-label="Voix">{{ r.blancs }}</td><td class="text-end chiffre" data-label="% des votants">{{ r.pct_blancs }} %</td>
+<td><progress class="barre" value="{{ r.blancs }}" max="{% if r.votants %}{{ r.votants }}{% else %}1{% endif %}" aria-label="Vote blanc"></progress></td></tr></tbody></table></div>
+<p class="small text-secondary mt-2">Pourcentages calculés sur l'ensemble des votants.</p>
+{% if user.est_admin %}<a class="btn btn-outline-secondary" href="{% url 'resultats:export' election.pk %}">Exporter (CSV)</a>
+<a class="btn btn-outline-secondary" href="{% url 'resultats:pv' election.pk %}">Procès-verbal</a> <a class="btn btn-link" href="{% url 'elections:detail' election.pk %}">Retour</a>{% else %}<a class="btn btn-link" href="{% url 'accueil' %}">Retour</a>{% endif %}
+{% endblock %}

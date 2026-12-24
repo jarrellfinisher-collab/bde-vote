@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="panneau">
+  <p class="etiquette-section">BDE-Vote</p><h1 class="h2 mb-3">{{ titre }}</h1>
+  {% if intro %}<p class="text-secondary">{{ intro }}</p>{% endif %}
+  <form method="post" {% if multipart %}enctype="multipart/form-data"{% endif %} novalidate>
+    {% csrf_token %}
+    {% include '_champs.html' %}
+    {% if formset %}
+      <h2 class="h6 mt-4">{{ formset_titre }}</h2>
+      {{ formset.management_form }}
+      {% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors }}</div>{% endif %}
+      {% for f in formset %}
+      <div class="border rounded p-2 mb-2">
+        {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+        {% if f.non_field_errors %}<div class="text-danger small">{{ f.non_field_errors }}</div>{% endif %}
+        <div class="row g-2">
+          {% for field in f.visible_fields %}{% if field.name != 'DELETE' %}
+          <div class="col-md-6"><label class="form-label small" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+            {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+          {% endif %}{% endfor %}
+        </div>
+        {% if f.DELETE %}<div class="form-check mt-2"><input type="checkbox" class="form-check-input" name="{{ f.DELETE.html_name }}" id="{{ f.DELETE.id_for_label }}"><label class="form-check-label small" for="{{ f.DELETE.id_for_label }}">Supprimer ce membre</label></div>{% endif %}
+      </div>
+      {% endfor %}
+    {% endif %}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      {% if boutons %}{% for b in boutons %}<button type="submit" name="action" value="{{ b.valeur }}" class="btn btn-{{ b.style }}">{{ b.libelle }}</button>{% endfor %}
+      {% else %}<button type="submit" class="btn btn-primary">Enregistrer</button>{% endif %}
+      {% if retour %}<a class="btn btn-link" href="{% if retour_arg %}{% url retour retour_arg %}{% else %}{% url retour %}{% endif %}">Annuler</a>{% endif %}
+    </div>
+  </form>
+</div></div></div>
+{% endblock %}

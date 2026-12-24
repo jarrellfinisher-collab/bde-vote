@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block titre %}Voter{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }} · vote ouvert jusqu'au {{ election.fin_vote|date:"d/m/Y H:i" }}</p><h1 class="mb-0">Votre bulletin</h1></div>
+{% include "_etapes_vote.html" with etape=1 %}
+<div class="alert alert-warning">Votre vote est <strong>secret</strong> et <strong>définitif</strong>. Les listes sont présentées dans un ordre aléatoire, de façon identique.</div>
+<form method="post">{% csrf_token %}
+<fieldset class="bulletin mb-4"><legend class="visually-hidden">Choisissez une liste ou le vote blanc</legend>
+{% for c in candidatures %}
+<label class="choix" for="choix{{ c.pk }}">
+  <input type="radio" name="choix" id="choix{{ c.pk }}" value="{{ c.pk }}" required>
+  {% if c.logo %}<img class="logo-liste" src="{% url 'campagnes:logo' c.pk %}" alt="">{% else %}<span class="marque-liste" aria-hidden="true">{{ c.nom|slice:":1"|upper }}</span>{% endif %}
+  <span><span class="nom d-block">{{ c.nom }}</span>{% if c.slogan %}<span class="small text-secondary">{{ c.slogan }}</span>{% endif %}</span>
+  <a class="lien-prog" href="{% url 'campagnes:detail' c.pk %}" target="_blank" rel="noopener">Lire le programme<span class="visually-hidden"> (s'ouvre dans un nouvel onglet)</span></a>
+</label>
+{% endfor %}
+<label class="choix" for="choix-blanc">
+  <input type="radio" name="choix" id="choix-blanc" value="blanc" required>
+  <span class="marque-liste" aria-hidden="true">–</span>
+  <span><span class="nom d-block">Vote blanc</span><span class="small text-secondary">Je ne choisis aucune liste</span></span>
+</label>
+</fieldset>
+<div class="d-flex gap-2"><button class="btn btn-primary btn-lg" type="submit">Continuer</button><a class="btn btn-link" href="{% url 'accueil' %}">Annuler</a></div>
+</form>
+{% endblock %}

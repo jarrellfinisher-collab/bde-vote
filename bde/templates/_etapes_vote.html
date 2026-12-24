@@ -1,0 +1,5 @@
+<ol class="etapes mb-4" aria-label="Étapes du vote">
+  <li class="etape {% if etape > 1 %}fait{% else %}actif{% endif %}"><span class="pastille" aria-hidden="true">{% if etape > 1 %}✓{% else %}1{% endif %}</span>Choix</li>
+  <li class="etape {% if etape > 2 %}fait{% elif etape == 2 %}actif{% endif %}"><span class="pastille" aria-hidden="true">{% if etape > 2 %}✓{% else %}2{% endif %}</span>Vérification</li>
+  <li class="etape {% if etape == 3 %}actif{% endif %}"><span class="pastille" aria-hidden="true">3</span>Enregistré</li>
+</ol>

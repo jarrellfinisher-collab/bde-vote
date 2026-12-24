@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block titre %}Rapport d'import{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">Liste électorale</p><h1 class="mb-0">Rapport d'import</h1></div>
+<ul class="list-group mb-3">
+<li class="">Comptes créés : <strong>{{ rapport.comptes_crees }}</strong></li>
+<li class="">Comptes déjà existants : <strong>{{ rapport.comptes_existants }}</strong></li>
+<li class="">Nouveaux inscrits : <strong>{{ rapport.inscrits }}</strong> (déjà inscrits : {{ rapport.deja_inscrits }})</li>
+<li class="">Lignes rejetées : <strong>{{ rapport.erreurs|length }}</strong></li></ul>
+{% if rapport.erreurs %}<div class="alert alert-warning"><ul class="mb-0">{% for e in rapport.erreurs|slice:":100" %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<a class="btn btn-primary" href="{% url 'elections:detail' election.pk %}">Retour à l'élection</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block titre %}Importer les électeurs{% endblock %}
+{% block contenu %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="panneau">
+<p class="etiquette-section">Liste électorale</p><h1 class="h2 mb-3">Importer la liste électorale — {{ election.titre }}</h1>
+<p class="text-secondary small">Fichier <strong>CSV</strong> (séparateur « ; » ou « , ») ou <strong>Excel .xlsx</strong>. Première ligne = en-têtes :
+<code>matricule, nom, prenom, email, filiere</code>. Le matricule et le nom sont obligatoires ; l'e-mail est obligatoire pour créer un nouveau compte.
+Les étudiants recevront un lien d'activation par e-mail pour définir leur mot de passe (page « Première connexion »).</p>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include '_champs.html' %}
+<button class="btn btn-primary">Importer</button> <a class="btn btn-link" href="{% url 'elections:detail' election.pk %}">Annuler</a></form>
+</div></div></div>
+{% endblock %}

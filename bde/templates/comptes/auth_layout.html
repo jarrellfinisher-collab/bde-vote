@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block page %}
+<div class="auth-split">
+  <div class="auth-gauche d-none d-lg-flex">
+    <p class="etiquette-section">BDE-Vote</p>
+    <h2>{% block marque_titre %}Accédez à votre espace{% endblock %}</h2>
+    <p>{% block marque_texte %}Élection du Bureau des Étudiants : consultez les listes, votez une seule fois, en secret.{% endblock %}</p>
+    <ul><li>Vote secret</li><li>Une personne, une voix</li><li>Utilisable sur smartphone</li></ul>
+  </div>
+  <div class="auth-droite"><div class="auth-formulaire"><div class="panneau">{% block formulaire %}{% endblock %}</div></div></div>
+</div>
+{% endblock %}

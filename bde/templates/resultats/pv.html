@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block titre %}Procès-verbal{% endblock %}
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print"><div><p class="etiquette-section">{{ election.titre }}</p><h1 class="mb-0">Procès-verbal du scrutin</h1></div>
+<div><button class="btn btn-primary" type="button" data-print>Imprimer / PDF</button> <a class="btn btn-link" href="{% url 'elections:detail' election.pk %}">Retour</a></div></div>
+<div class="affiche text-start">
+  <h2 class="h4 text-center mb-1">PROCÈS-VERBAL DE DÉPOUILLEMENT</h2>
+  <p class="text-center mb-4">{{ election.titre }} · année {{ election.annee_universitaire }}</p>
+  <p>Vote ouvert du <strong>{{ election.debut_vote|date:"d/m/Y H:i" }}</strong> au <strong>{{ election.fin_vote|date:"d/m/Y H:i" }}</strong>. Édité le {{ maintenant|date:"d/m/Y à H:i" }}.</p>
+  <table class="table table-sm"><tbody>
+    <tr><th>Électeurs inscrits</th><td>{{ r.inscrits }}</td></tr><tr><th>Votants</th><td>{{ r.votants }} ({{ r.participation }} %)</td></tr>
+    <tr><th>Votes blancs</th><td>{{ r.blancs }}</td></tr></tbody></table>
+  <table class="table table-sm"><thead><tr><th>Liste</th><th>Voix</th><th>%</th></tr></thead><tbody>
+    {% for l in r.lignes %}<tr><td>{{ l.candidature.nom }}</td><td>{{ l.voix }}</td><td>{{ l.pct }}</td></tr>{% endfor %}</tbody></table>
+  {% if r.gagnantes %}<p class="fw-bold">{% if r.egalite %}Égalité entre :{% for g in r.gagnantes %} {{ g.nom }}{% if not forloop.last %},{% endif %}{% endfor %}.{% else %}Liste arrivée en tête : {{ r.gagnantes.0.nom }}.{% endif %}</p>{% endif %}
+  <p class="small mb-1">Empreinte d'intégrité du dépouillement (SHA-256) :</p>
+  <p class="lien-acces small">{% for g in empreinte_groupes %}{{ g }} {% endfor %}</p>
+  <div class="row mt-5 pt-3 text-center small"><div class="col-6">Le président du bureau<br><br><br>_______________</div><div class="col-6">L'administrateur<br><br><br>_______________</div></div>
+</div>
+{% endblock %}

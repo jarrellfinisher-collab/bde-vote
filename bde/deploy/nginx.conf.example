@@ -1,0 +1,26 @@
+# Exemple de configuration Nginx (frontal TLS) — à adapter.
+# Secret du vote : les requêtes /vote/ ne sont PAS écrites dans le journal d'accès
+# (sinon heure + IP + session d'un vote pourraient être rapprochées de l'ordre des bulletins).
+map $request_uri $journaliser {
+    ~^/vote/  0;
+    default   1;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name vote.example.sn;
+    # ssl_certificate ... ; ssl_certificate_key ... ;
+
+    access_log /var/log/nginx/bde-vote.access.log combined if=$journaliser;
+    error_log  /var/log/nginx/bde-vote.error.log warn;   # n'inclut pas les URL en niveau warn
+
+    client_max_body_size 6m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # Remplace toute valeur envoyée par le client : un seul proxy de confiance (DJANGO_TRUSTED_PROXIES=1)
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}

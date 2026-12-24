@@ -1,0 +1,8 @@
+{% extends 'comptes/auth_layout.html' %}{% block titre %}Mot de passe oublié{% endblock %}
+{% block formulaire %}
+<h1 class="h3 mb-1">Mot de passe oublié</h1>
+<p class="text-secondary mb-4">Saisissez l'adresse e-mail liée à votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+<form method="post" novalidate>{% csrf_token %}{% include '_champs.html' %}
+  <button class="btn btn-primary btn-lg w-100">Envoyer le lien</button></form>
+<p class="mt-4 mb-0"><a href="{% url 'comptes:connexion' %}">Retour à la connexion</a></p>
+{% endblock %}

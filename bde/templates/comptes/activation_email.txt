@@ -1,0 +1,8 @@
+{% autoescape off %}Bonjour {{ user.prenom }},
+
+Pour définir le mot de passe de votre compte BDE-Vote (matricule {{ user.matricule }}), ouvrez ce lien :
+
+{{ protocol }}://{{ domain }}{% url 'comptes:activation_confirmer' uidb64=uid token=token %}
+
+Ce lien expire dans quelques jours. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
+{% endautoescape %}

@@ -1,0 +1,8 @@
+{% extends 'comptes/auth_layout.html' %}{% block titre %}Codes de secours{% endblock %}
+{% block marque_titre %}Double authentification activée{% endblock %}
+{% block formulaire %}
+<h1 class="h3 mb-2">Conservez vos codes de secours</h1>
+<div class="alert alert-warning">Ces codes ne seront <strong>plus jamais affichés</strong>. Chacun ne sert qu'une fois, si vous perdez votre téléphone. Notez-les dans un endroit sûr.</div>
+<ul class="liste-controle mb-4">{% for c in codes %}<li><span class="lien-acces fw-bold">{{ c }}</span></li>{% endfor %}</ul>
+<a class="btn btn-primary btn-lg w-100" href="{% url 'accueil' %}">J'ai noté mes codes, continuer</a>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block titre %}Confirmer mon vote{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }}</p><h1 class="mb-0">Confirmez votre vote</h1></div>
+{% include "_etapes_vote.html" with etape=2 %}
+<div class="row"><div class="col-lg-7">
+<div class="panneau mb-3"><p class="text-secondary mb-2">Vous êtes sur le point de voter pour :</p>
+  {% if candidature %}<div class="d-flex align-items-center gap-3">
+    {% if candidature.logo %}<img class="logo-liste grand" src="{% url 'campagnes:logo' candidature.pk %}" alt="">{% else %}<span class="marque-liste grande" aria-hidden="true">{{ candidature.nom|slice:":1"|upper }}</span>{% endif %}
+    <div><p class="h2 mb-1">{{ candidature.nom }}</p>{% if candidature.slogan %}<p class="text-secondary mb-0">« {{ candidature.slogan }} »</p>{% endif %}</div></div>
+  {% else %}<p class="h2 mb-0">Vote blanc</p>{% endif %}</div>
+<div class="alert alert-warning">Cette action est <strong>définitive</strong> : vous ne pourrez plus modifier votre vote.</div>
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="choix" value="{{ choix }}"><input type="hidden" name="action" value="confirmer">
+  <div class="d-flex flex-wrap gap-2"><button class="btn btn-success btn-lg">Je confirme mon vote</button>
+  <a class="btn btn-outline-secondary btn-lg" href="{% url 'vote:voter' election.pk %}">Modifier mon choix</a></div>
+</form></div></div>
+{% endblock %}

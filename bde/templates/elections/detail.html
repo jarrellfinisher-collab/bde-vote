@@ -1,0 +1,70 @@
+{% extends 'base.html' %}{% block titre %}{{ election.titre }}{% endblock %}
+{% block contenu %}
+<div class="titre-page d-flex flex-wrap justify-content-between align-items-end gap-3">
+  <div><p class="etiquette-section">Élection · année {{ election.annee_universitaire }}</p>
+    <h1 class="mb-2">{{ election.titre }}</h1><span class="badge text-bg-{{ election.badge }}">{{ election.get_statut_display }}</span></div>
+  <div class="text-lg-end">
+    {% if election.inscriptions_modifiables %}<a class="btn btn-outline-secondary" href="{% url 'elections:modifier' election.pk %}">Modifier le calendrier</a>{% endif %}
+    <a class="btn btn-outline-primary" href="{% url 'elections:acces' election.pk %}">Lien d'accès et QR code</a></div>
+</div>
+
+<section class="bloc"><div class="row g-4 align-items-end">
+  <div class="col-lg-8">{% include '_etapes.html' with election=election %}</div>
+  <div class="col-lg-4 text-lg-end">{% include '_echeance.html' with election=election classe="" classe_petit="text-secondary" %}</div>
+</div></section>
+
+<div class="row gy-5 gx-lg-5">
+  <div class="col-lg-6"><section class="bloc"><h2>Calendrier</h2>
+    <dl class="fiche"><dt>Campagne</dt><dd>{{ election.debut_campagne|date:"d/m/Y H:i" }} → {{ election.fin_campagne|date:"d/m/Y H:i" }}</dd>
+    <dt>Vote</dt><dd>{{ election.debut_vote|date:"d/m/Y H:i" }} → {{ election.fin_vote|date:"d/m/Y H:i" }}</dd></dl></section></div>
+  <div class="col-lg-6"><section class="bloc"><h2>Participation</h2>
+    <div class="stat-ligne mb-3"><div><div class="chiffre chiffre-grand">{{ votants }}</div><div class="etiquette">Votants</div></div>
+      <div><div class="chiffre chiffre-grand">{{ inscrits }}</div><div class="etiquette">Inscrits</div></div>
+      <div><div class="chiffre chiffre-grand">{{ taux }} %</div><div class="etiquette">Taux</div></div></div>
+    <progress class="barre mb-2" value="{{ votants }}" max="{% if inscrits %}{{ inscrits }}{% else %}1{% endif %}" aria-label="Taux de participation"></progress>
+    <a href="{% url 'elections:electeurs' election.pk %}">Voir la liste électorale</a></section></div>
+</div>
+
+{% if election.statut == 'preparation' %}
+<section class="bloc"><h2>Check-list avant ouverture du vote</h2>
+<ul class="liste-controle">{% for libelle, ok in checklist %}<li><span>{{ libelle }}</span>{% if ok %}<span class="badge text-bg-success">Fait</span>{% else %}<span class="badge text-bg-secondary">À faire</span>{% endif %}</li>{% endfor %}</ul></section>
+{% endif %}
+
+<section class="bloc"><h2>Actions sur le scrutin</h2>
+{% if election.statut == 'preparation' %}
+  <div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-outline-primary" href="{% url 'elections:importer' election.pk %}">Importer les électeurs</a>
+  <a class="btn btn-outline-primary" href="{% url 'campagnes:creer' election.pk %}">Enregistrer une liste</a></div>
+  <details><summary class="text-success">Ouvrir le vote…</summary>
+    <form method="post" action="{% url 'elections:statut' election.pk 'ouvrir' %}" class="mt-2">{% csrf_token %}
+    <p class="small text-secondary">Les fiches, programmes et la liste électorale seront verrouillés. Le vote sera possible pendant la plage horaire fixée.</p>
+    <button class="btn btn-success">Confirmer l'ouverture</button></form></details>
+{% elif election.statut == 'ouvert' %}
+  <details><summary class="text-danger">Clôturer le vote…</summary>
+    <form method="post" action="{% url 'elections:statut' election.pk 'clore' %}" class="mt-2">{% csrf_token %}
+    <p class="small text-secondary">Action définitive : plus aucun vote ne sera possible.</p><button class="btn btn-danger">Confirmer la clôture</button></form></details>
+{% elif election.statut == 'clos' %}
+  <div class="d-flex flex-wrap gap-2 mb-3"><a class="btn btn-outline-primary" href="{% url 'resultats:voir' election.pk %}">Voir le dépouillement</a>
+  <a class="btn btn-outline-secondary" href="{% url 'resultats:export' election.pk %}">Exporter (CSV)</a>
+  <a class="btn btn-outline-secondary" href="{% url 'resultats:pv' election.pk %}">Procès-verbal</a></div>
+  <details><summary class="text-primary">Publier les résultats…</summary>
+    <form method="post" action="{% url 'elections:statut' election.pk 'publier' %}" class="mt-2">{% csrf_token %}<button class="btn btn-primary">Confirmer la publication</button></form></details>
+{% else %}
+  <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-primary" href="{% url 'resultats:voir' election.pk %}">Résultats</a>
+  <a class="btn btn-outline-secondary" href="{% url 'resultats:export' election.pk %}">Exporter (CSV)</a>
+  <a class="btn btn-outline-secondary" href="{% url 'resultats:pv' election.pk %}">Procès-verbal</a></div>
+{% endif %}</section>
+
+{% if par_filiere %}
+<section class="bloc"><h2>Participation par filière</h2>
+<div class="table-responsive table-carte"><table class="table table-empile table-sm align-middle"><thead><tr><th>Filière</th><th class="text-end">Votants</th><th class="text-end">Inscrits</th><th class="text-end">Taux</th><th class="w-25"></th></tr></thead><tbody>
+{% for f in par_filiere %}<tr><td data-label="Filière">{{ f.filiere }}</td><td class="text-end chiffre" data-label="Votants">{{ f.votes }}</td><td class="text-end chiffre" data-label="Inscrits">{{ f.total }}</td><td class="text-end chiffre" data-label="Taux">{{ f.taux }} %</td>
+<td><progress class="barre" value="{{ f.votes }}" max="{{ f.total }}" aria-label="Participation {{ f.filiere }}"></progress></td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
+
+<section class="bloc"><h2>Listes candidates <span class="text-secondary fs-6">({{ nb_validees }} validée{{ nb_validees|pluralize }} sur {{ nb_total }})</span></h2>
+<div class="table-responsive table-carte"><table class="table table-empile align-middle"><thead><tr><th>Liste</th><th>Directeur</th><th>Candidature</th><th>Programme</th><th></th></tr></thead><tbody>
+{% for c in candidatures %}<tr><td class="fw-bold" data-label="Liste">{{ c.nom }}</td><td data-label="Directeur">{{ c.directeur.nom_complet }}</td>
+<td data-label="Candidature"><span class="badge text-bg-{{ c.badge }}">{{ c.get_statut_display }}</span></td><td data-label="Programme"><span class="badge text-bg-{{ c.programme.badge }}">{{ c.programme.get_statut_display }}</span></td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'campagnes:detail' c.pk %}">Examiner</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-center text-secondary py-4">Aucune liste enregistrée.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

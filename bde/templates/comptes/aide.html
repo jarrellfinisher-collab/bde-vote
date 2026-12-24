@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block titre %}Aide{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">Aide</p><h1 class="mb-0">Questions fréquentes</h1></div>
+<div class="row"><div class="col-lg-8">
+<div class="accordion" id="faq">
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Comment créer mon compte ?</button></h2>
+    <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Cliquez sur « Créer mon compte », saisissez votre matricule et l'adresse e-mail que vous avez communiquée à l'administration. Vous recevez un lien pour choisir votre mot de passe. Seuls les étudiants présents sur la liste électorale peuvent s'inscrire.</div></div></div>
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Je n'ai pas reçu l'e-mail d'activation</button></h2>
+    <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Vérifiez vos courriers indésirables et l'orthographe de l'adresse. Si le problème persiste, contactez l'administration du BDE : votre adresse n'a peut-être pas été enregistrée sur la liste électorale.</div></div></div>
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Mon vote est-il vraiment secret ?</button></h2>
+    <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Oui. Le système enregistre séparément <em>qui</em> a voté (une simple mention « a voté ») et <em>ce qui</em> a été voté (un bulletin anonyme, sans date ni identité). Aucun lien technique ne permet de relier un bulletin à un électeur.</div></div></div>
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">Puis-je modifier mon vote ?</button></h2>
+    <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Non : le vote est définitif. Un récapitulatif de votre choix vous est présenté avant l'enregistrement.</div></div></div>
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">Quand puis-je voter et voir les résultats ?</button></h2>
+    <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Le vote n'est possible que pendant la plage horaire annoncée sur votre accueil. Aucun résultat n'est visible avant la clôture ; ils sont publiés par l'administration.</div></div></div>
+  <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">Je suis directeur de campagne, que dois-je faire ?</button></h2>
+    <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Connectez-vous avec le mot de passe temporaire fourni par l'administration (à changer immédiatement), complétez la fiche de votre liste, rédigez votre programme et soumettez-le. Il devient visible après validation et n'est plus modifiable une fois le vote ouvert.</div></div></div>
+</div></div></div>
+{% endblock %}

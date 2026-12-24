@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block titre %}Accès à l'élection{% endblock %}
+{% block contenu %}
+<div class="titre-page d-flex flex-wrap justify-content-between align-items-end gap-3 no-print"><div><p class="etiquette-section">{{ election.titre }}</p><h1 class="mb-0">Lien d'accès</h1></div>
+<div><button class="btn btn-primary" type="button" data-print>Imprimer l'affiche</button> <a class="btn btn-link" href="{% url 'elections:detail' election.pk %}">Retour</a></div></div>
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="affiche">
+  <p class="etiquette-section">Élection du Bureau des Étudiants</p>
+  <h2 class="mb-2">{{ election.titre }}</h2>
+  <p class="mx-auto">Année {{ election.annee_universitaire }} · Vote du {{ election.debut_vote|date:"d/m/Y H:i" }} au {{ election.fin_vote|date:"d/m/Y H:i" }}</p>
+  <img class="qr my-3" src="{{ qr }}" alt="QR code d'accès à BDE-Vote">
+  <p class="h4 mb-1">Scannez pour accéder au vote</p>
+  <p class="lien-acces mb-0" id="lien-acces">{{ lien }}</p>
+</div>
+<div class="text-center mt-3 no-print"><button class="btn btn-outline-secondary btn-sm" type="button" data-copy="lien-acces">Copier le lien</button></div>
+<p class="small text-secondary mt-3 no-print">Les étudiants créent leur compte avec leur matricule et l'e-mail communiqué à l'administration, puis votent le jour du scrutin.</p>
+</div></div>
+{% endblock %}

@@ -1,0 +1,366 @@
+/* ==========================================================================
+   BDE-Vote — Design system (charte « Moderne universitaire »)
+   Titres : Space Grotesk · Texte : Manrope (polices auto-hébergées, licence OFL)
+   Bleu institutionnel #174EA6 · Bleu nuit #142D4E · Fond #F4F6FA
+   Principes : aucun dégradé, aucune ombre marquée, rayon unique de 3 px,
+   hiérarchie par la typographie et les filets, tableaux pour les données.
+   Fichier unique : toutes les pages en dépendent (Bootstrap 5 reste la base).
+   ========================================================================== */
+
+/* ---------- 1. Polices ---------- */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("../fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- 2. Variables (palette, typographie, espacements) ---------- */
+:root {
+  /* Palette */
+  --bde-bleu: #174EA6;
+  --bde-bleu-fonce: #103B80;
+  --bde-nuit: #142D4E;
+  --bde-fond: #F4F6FA;
+  --bde-surface: #FFFFFF;
+  --bde-texte: #172033;
+  --bde-discret: #586A82;      /* texte secondaire : dérivé foncé du #64748B officiel (4,40:1 sur le fond = insuffisant en AA) -> 5,1:1 */
+  --bde-discret-officiel: #64748B; /* valeur officielle : réservée aux grands textes et éléments décoratifs */
+  --bde-trait: #DFE5ED;
+  --bde-trait-fort: #AEBACD;
+  --bde-teinte: #EAF1FC;   /* bleu clair officiel */
+  --bde-lumineux: #2F6FEB;  /* bleu lumineux officiel : accents, focus, survols, grands chiffres (jamais en petit texte sur fond clair/nuit) */
+  --bde-lumineux-clair: #8FB3F5; /* dérivé pour texte accent sur fond bleu nuit (6,6:1) */
+  /* États (sémantiques) */
+  --bde-ok: #1E7B4B;      --bde-ok-fond: #E6F3EC;      --bde-ok-texte: #124D30;
+  --bde-erreur: #B3261E;  --bde-erreur-fond: #FBE9E7;  --bde-erreur-texte: #7A1712;
+  --bde-alerte: #8A5A00;  --bde-alerte-fond: #FFF1CC;  --bde-alerte-texte: #5A3B00;
+  /* Typographie */
+  --police-titre: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --police-chiffres: "Manrope", "Segoe UI", system-ui, Arial, sans-serif; /* données numériques : chiffres sans ambiguïté */
+  --police-texte: "Manrope", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  /* Rayon unique, espacements sur une base de 0,25 rem */
+  --bde-rayon: 3px;
+  --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.5rem; --e5: 2.5rem; --e6: 4rem;
+
+  /* Alignement de Bootstrap 5 sur la charte */
+  --bs-body-font-family: var(--police-texte);
+  --bs-body-color: var(--bde-texte);
+  --bs-body-bg: var(--bde-fond);
+  --bs-body-bg-rgb: 244, 246, 250;
+  --bs-secondary-color: var(--bde-discret);
+  --bs-heading-color: var(--bde-nuit);
+  --bs-tertiary-bg: #EAEFF7;
+  --bs-border-color: var(--bde-trait);
+  --bs-primary: #174EA6;
+  --bs-primary-rgb: 23, 78, 166;
+  --bs-link-color: #174EA6;
+  --bs-link-color-rgb: 23, 78, 166;
+  --bs-link-hover-color: #103B80;
+  --bs-link-hover-color-rgb: 16, 59, 128;
+  --bs-border-radius: 3px; --bs-border-radius-sm: 2px; --bs-border-radius-lg: 3px; --bs-border-radius-xl: 3px;
+}
+
+/* ---------- 3. Base typographique ---------- */
+html { scroll-padding-top: 5rem; }
+body { overflow-x: clip; }
+body { font-size: 1rem; line-height: 1.65; font-weight: 450; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--police-titre); color: var(--bde-nuit); font-weight: 700; letter-spacing: -.015em; line-height: 1.15;
+}
+h1, .h1 { font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem); }
+h2, .h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem); }
+h3, .h3 { font-size: 1.25rem; }
+h4, .h4, h5, .h5 { font-size: 1.05rem; }
+p { max-width: 68ch; }
+.petit, small, .small { font-size: .875rem; }
+.etiquette-section {
+  font-family: var(--police-titre); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  font-weight: 700; color: var(--bde-bleu); margin-bottom: var(--e2);
+}
+.chiffre { font-family: var(--police-chiffres); font-variant-numeric: tabular-nums; font-weight: 800; color: var(--bde-nuit); }
+.chiffre-grand { font-size: 2.25rem; line-height: 1; }
+.text-secondary { color: var(--bde-discret) !important; }
+a { text-underline-offset: .18em; }
+
+/* Accessibilité : focus visible partout */
+:focus-visible { outline: 3px solid var(--bde-lumineux); outline-offset: 2px; }
+.entete :focus-visible, .bande-nuit :focus-visible { outline-color: #fff; }
+
+/* ---------- 4. Structure de page ---------- */
+.entete { background: var(--bde-nuit); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.entete .navbar-brand { font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; color: #fff; display: flex; align-items: center; gap: .6rem; }
+.entete .navbar-brand img { width: 28px; height: 28px; }
+.entete .nav-link { color: rgba(255, 255, 255, .85); font-weight: 600; padding: .5rem .85rem; border-bottom: 2px solid transparent; }
+.entete .nav-link:hover, .entete .nav-link.actif { color: #fff; border-bottom-color: #fff; }
+.entete .identite { color: rgba(255, 255, 255, .9); font-size: .875rem; }
+.entete .identite strong { color: #fff; }
+/* Bandeau de titre pleine largeur (aplat teinté, filet bleu) : remplace l'ancien titre simple */
+.titre-page { background: var(--bde-teinte); border-top: 4px solid var(--bde-bleu); border-bottom: 1px solid var(--bde-trait-fort);
+  margin: -1.5rem calc(50% - 50vw) var(--e5); padding: var(--e5) calc(50vw - 50%) var(--e4); }
+.titre-page h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 2.75rem); }
+@media (min-width: 992px) { .titre-page { margin-top: -3rem; } }
+.bloc { border-top: 2px solid var(--bde-nuit); padding-top: var(--e3); margin-bottom: var(--e5); }
+.bloc > h2, .bloc > .h2 { font-size: 1.2rem; margin-bottom: var(--e3); }
+.panneau { background: var(--bde-surface); border: 1px solid var(--bde-trait); border-radius: var(--bde-rayon); padding: var(--e4); }
+.pied { border-top: 1px solid var(--bde-trait-fort); color: var(--bde-discret); font-size: .875rem; }
+.pied-nuit { background: var(--bde-nuit); color: rgba(255, 255, 255, .82); font-size: .9rem; }
+.pied-nuit h2 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #BFD2F2; margin-bottom: var(--e3); }
+.pied-nuit a { color: #fff; }
+.pied-nuit ul { list-style: none; padding: 0; margin: 0; }
+.pied-nuit li { margin-bottom: .4rem; }
+
+/* ---------- 5. Boutons ---------- */
+.btn { font-family: var(--police-texte); font-weight: 700; border-radius: var(--bde-rayon); padding: .6rem 1.1rem; letter-spacing: 0; }
+.btn-sm { padding: .35rem .75rem; font-size: .875rem; }
+.btn-lg { padding: .8rem 1.5rem; font-size: 1.05rem; }
+.btn-primary { --bs-btn-color: #fff; --bs-btn-bg: var(--bde-bleu); --bs-btn-border-color: var(--bde-bleu);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--bde-lumineux); --bs-btn-hover-border-color: var(--bde-lumineux);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bde-nuit); --bs-btn-active-border-color: var(--bde-nuit);
+  --bs-btn-disabled-bg: var(--bde-bleu); --bs-btn-disabled-border-color: var(--bde-bleu); --bs-btn-focus-shadow-rgb: 23, 78, 166; }
+.btn-outline-primary { --bs-btn-color: var(--bde-bleu); --bs-btn-border-color: var(--bde-bleu);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--bde-bleu); --bs-btn-hover-border-color: var(--bde-bleu);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bde-nuit); --bs-btn-active-border-color: var(--bde-nuit); }
+.btn-success { --bs-btn-color: #fff; --bs-btn-bg: var(--bde-ok); --bs-btn-border-color: var(--bde-ok);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #17623B; --bs-btn-hover-border-color: #17623B;
+  --bs-btn-active-bg: #124D30; --bs-btn-active-border-color: #124D30; }
+.btn-outline-secondary { --bs-btn-color: var(--bde-texte); --bs-btn-border-color: var(--bde-trait-fort);
+  --bs-btn-hover-bg: var(--bde-teinte); --bs-btn-hover-color: var(--bde-nuit); --bs-btn-hover-border-color: var(--bde-nuit);
+  --bs-btn-active-bg: var(--bde-teinte); --bs-btn-active-color: var(--bde-nuit); }
+.btn-outline-danger { --bs-btn-color: var(--bde-erreur); --bs-btn-border-color: var(--bde-erreur); --bs-btn-hover-bg: var(--bde-erreur); --bs-btn-hover-border-color: var(--bde-erreur); }
+.btn-outline-warning { --bs-btn-color: var(--bde-alerte); --bs-btn-border-color: var(--bde-alerte); --bs-btn-hover-bg: var(--bde-alerte); --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: var(--bde-alerte); }
+.btn-danger { --bs-btn-bg: var(--bde-erreur); --bs-btn-border-color: var(--bde-erreur); --bs-btn-hover-bg: #8F1E18; --bs-btn-hover-border-color: #8F1E18; }
+.btn-link { color: var(--bde-bleu); font-weight: 600; }
+.btn-clair { --bs-btn-bg: #fff; --bs-btn-color: var(--bde-nuit); --bs-btn-border-color: #fff; --bs-btn-hover-bg: var(--bde-teinte); --bs-btn-hover-color: var(--bde-nuit); --bs-btn-hover-border-color: var(--bde-teinte); }
+.btn-contour-clair { --bs-btn-color: #fff; --bs-btn-border-color: rgba(255, 255, 255, .7); --bs-btn-hover-bg: rgba(255, 255, 255, .12); --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: #fff; }
+
+/* ---------- 6. Formulaires ---------- */
+.form-label { font-weight: 700; font-size: .9rem; color: var(--bde-nuit); margin-bottom: .35rem; }
+.form-control, .form-select { border: 1px solid var(--bde-trait-fort); border-radius: var(--bde-rayon); padding: .65rem .8rem; background-color: #fff; }
+.form-control:focus, .form-select:focus { background-color: #fff; border-color: var(--bde-lumineux); box-shadow: 0 0 0 1px var(--bde-lumineux); }
+.form-text { color: var(--bde-discret); }
+.invalid-feedback { color: var(--bde-erreur); font-weight: 600; }
+.form-check-input:checked { background-color: var(--bde-bleu); border-color: var(--bde-bleu); }
+
+/* ---------- 7. Tableaux (support privilégié des données) ---------- */
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: var(--bde-teinte); border-top: 2px solid var(--bde-nuit); margin-bottom: 0; }
+.table > :not(caption) > * > * { padding: .85rem .75rem; border-bottom-color: var(--bde-trait); }
+.table thead th { font-family: var(--police-titre); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #fff; font-weight: 700; border-bottom: 0; background: var(--bde-nuit); }
+.table-carte { background: var(--bde-surface); border: 1px solid var(--bde-trait); border-top: 0; }
+.table-sm > :not(caption) > * > * { padding: .5rem .6rem; }
+dl.fiche { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; margin: 0; }
+@media (max-width: 575.98px) { dl.fiche { grid-template-columns: 1fr; gap: 0; } dl.fiche dd { margin-bottom: .6rem; } }
+dl.fiche dt { font-weight: 700; color: var(--bde-nuit); }
+dl.fiche dd { margin: 0; }
+
+/* ---------- 8. Étiquettes d'état (badges) ---------- */
+.badge { font-family: var(--police-texte); font-weight: 800; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; border-radius: 2px; padding: .4em .6em; }
+.text-bg-primary { background-color: var(--bde-bleu) !important; color: #fff !important; }
+.text-bg-secondary { background-color: #E1E6EF !important; color: var(--bde-nuit) !important; }
+.text-bg-success { background-color: var(--bde-ok) !important; color: #fff !important; }
+.text-bg-warning { background-color: var(--bde-alerte-fond) !important; color: var(--bde-alerte-texte) !important; box-shadow: inset 0 0 0 1px #E8C766; }
+.text-bg-danger { background-color: var(--bde-erreur) !important; color: #fff !important; }
+.text-bg-info { background-color: var(--bde-teinte) !important; color: var(--bde-nuit) !important; box-shadow: inset 0 0 0 1px #B9C9E6; }
+.text-bg-light { background-color: #fff !important; color: var(--bde-nuit) !important; }
+
+/* ---------- 9. Messages, panneaux ---------- */
+.alert { border-radius: var(--bde-rayon); border-width: 1px 1px 1px 4px; box-shadow: none; }
+.alert-success { --bs-alert-bg: var(--bde-ok-fond); --bs-alert-color: var(--bde-ok-texte); --bs-alert-border-color: var(--bde-ok); }
+.alert-danger { --bs-alert-bg: var(--bde-erreur-fond); --bs-alert-color: var(--bde-erreur-texte); --bs-alert-border-color: var(--bde-erreur); }
+.alert-warning { --bs-alert-bg: var(--bde-alerte-fond); --bs-alert-color: var(--bde-alerte-texte); --bs-alert-border-color: var(--bde-alerte); }
+.alert-info { --bs-alert-bg: var(--bde-teinte); --bs-alert-color: var(--bde-nuit); --bs-alert-border-color: var(--bde-bleu); }
+.card { background: var(--bde-surface); border: 1px solid var(--bde-trait); border-radius: var(--bde-rayon); box-shadow: none; }
+.accordion { --bs-accordion-border-radius: 3px; --bs-accordion-inner-border-radius: 2px; --bs-accordion-active-bg: var(--bde-teinte); --bs-accordion-active-color: var(--bde-nuit); --bs-accordion-btn-focus-box-shadow: none; }
+.accordion-button { font-family: var(--police-titre); font-weight: 700; }
+.modal-content { border-radius: var(--bde-rayon); }
+
+/* ---------- 10. Étapes du scrutin ---------- */
+.etapes { display: flex; list-style: none; padding: 0; margin: 0; gap: 0; }
+.etape { flex: 1; position: relative; padding-top: 2.6rem; font-size: .8rem; font-weight: 700; color: var(--bde-discret); text-align: left; }
+.etape::before { content: ""; position: absolute; top: .9rem; left: 0; right: 0; height: 2px; background: var(--bde-trait-fort); }
+/* Le trait relie une étape à la suivante : il n'y a rien après la dernière */
+.etape:last-child::before { display: none; }
+.etape .pastille { position: absolute; top: 0; left: 0; width: 1.85rem; height: 1.85rem; border-radius: 2px; background: var(--bde-fond);
+  border: 2px solid var(--bde-trait-fort); display: inline-flex; align-items: center; justify-content: center; font-family: var(--police-titre); font-size: .85rem; }
+.etape.fait { color: var(--bde-nuit); } .etape.fait::before { background: var(--bde-bleu); }
+.etape.fait .pastille { background: var(--bde-bleu); border-color: var(--bde-bleu); color: #fff; }
+.etape.actif { color: var(--bde-nuit); }
+.etape.actif .pastille { background: var(--bde-nuit); border-color: var(--bde-nuit); color: #fff; }
+.etapes-claire .etape { color: rgba(255, 255, 255, .7); }
+.etapes-claire .etape::before { background: rgba(255, 255, 255, .35); }
+.etapes-claire .etape .pastille { background: transparent; border-color: rgba(255, 255, 255, .5); }
+.etapes-claire .etape.fait, .etapes-claire .etape.actif { color: #fff; }
+.etapes-claire .etape.fait::before { background: #fff; }
+.etapes-claire .etape.fait .pastille { background: rgba(255, 255, 255, .25); border-color: #fff; color: #fff; }
+.etapes-claire .etape.actif .pastille { background: #fff; border-color: #fff; color: var(--bde-nuit); }
+
+/* ---------- 11. Page d'accueil ---------- */
+.bande-nuit { background: var(--bde-nuit); color: #fff; }
+.bande-nuit h1, .bande-nuit h2, .bande-nuit h3 { color: #fff; }
+.bande-nuit .etiquette-section { color: var(--bde-lumineux-clair); }
+.bande-nuit .discret { color: rgba(255, 255, 255, .78); }
+.accueil-hero { padding: var(--e6) 0; }
+.accueil-hero h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.6rem); line-height: 1.05; }
+.accueil-hero h1 .sous-titre-hero { display: block; margin-top: .75rem; font-size: clamp(1.35rem, 1rem + 1.4vw, 2rem); font-weight: 500; letter-spacing: -.01em; color: rgba(255, 255, 255, .92); }
+.accueil-hero .chapo { font-size: 1.15rem; max-width: 52ch; color: rgba(255, 255, 255, .88); }
+.bande-nuit dl.fiche dt { color: rgba(255, 255, 255, .72); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.bande-nuit dl.fiche dd { color: #fff; font-weight: 700; }
+.bande-nuit .compte { color: #fff; }
+.encart-election { border: 1px solid rgba(255, 255, 255, .28); border-left: 4px solid #fff; background: rgba(255, 255, 255, .06); border-radius: var(--bde-rayon); padding: var(--e4); }
+.encart-election h2 { margin-bottom: var(--e3); }
+.compte { font-family: var(--police-chiffres); font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.75rem; line-height: 1.1; color: var(--bde-nuit); }
+.numero-grand { font-family: var(--police-titre); font-weight: 700; font-size: 2.75rem; line-height: 1; color: var(--bde-bleu); border-top: 2px solid var(--bde-nuit); padding-top: var(--e3); display: block; margin-bottom: var(--e2); }
+.colonne-filet { border-left: 1px solid var(--bde-trait-fort); padding-left: var(--e4); }
+@media (max-width: 767.98px) { .colonne-filet { border-left: 0; padding-left: 0; border-top: 1px solid var(--bde-trait-fort); padding-top: var(--e3); } }
+
+/* ---------- 12. Listes candidates (traitement strictement identique) ---------- */
+.marque-liste { width: 56px; height: 56px; flex-shrink: 0; border-radius: var(--bde-rayon); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bde-nuit); color: #fff; font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; }
+.marque-liste.grande { width: 96px; height: 96px; font-size: 2.5rem; }
+.logo-liste { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; background: #fff; border: 1px solid var(--bde-trait); border-radius: var(--bde-rayon); padding: 3px; }
+.logo-liste.grand { width: 96px; height: 96px; }
+.membres { columns: 2 16rem; column-gap: var(--e4); padding-left: 0; list-style: none; margin: 0; }
+.membres li { break-inside: avoid; padding: .45rem 0; border-bottom: 1px solid var(--bde-trait); }
+ol.axes { padding-left: 0; list-style: none; counter-reset: axe; margin: 0; }
+ol.axes li { counter-increment: axe; display: grid; grid-template-columns: 2.2rem 1fr; padding: .7rem 0; border-bottom: 1px solid var(--bde-trait); }
+ol.axes li::before { content: counter(axe, decimal-leading-zero); font-family: var(--police-titre); font-weight: 700; color: var(--bde-bleu); }
+p.texte-libre { white-space: pre-line; }
+
+/* ---------- 13. Bulletin de vote ---------- */
+.bulletin { border: 1px solid var(--bde-trait-fort); border-radius: var(--bde-rayon); background: var(--bde-surface); padding: 0; margin: 0; }
+.choix { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--e3); padding: 1rem 1.25rem; border-bottom: 1px solid var(--bde-trait); cursor: pointer; margin: 0; border-left: 4px solid transparent; }
+.choix:last-child { border-bottom: 0; }
+.choix:hover { background: #F7F9FC; }
+.choix input { width: 1.3rem; height: 1.3rem; flex-shrink: 0; margin: 0; accent-color: var(--bde-bleu); }
+.choix:has(input:checked) { background: var(--bde-teinte); border-left-color: var(--bde-bleu); }
+.choix:has(input:focus-visible) { outline: 3px solid var(--bde-bleu); outline-offset: -3px; }
+.choix .nom { font-family: var(--police-titre); font-weight: 700; font-size: 1.15rem; color: var(--bde-nuit); }
+.choix .lien-prog { margin-left: auto; font-size: .875rem; white-space: nowrap; }
+
+/* ---------- 14. Résultats, progression (aucun style en ligne : CSP stricte) ---------- */
+progress.barre { -webkit-appearance: none; appearance: none; width: 100%; height: .6rem; border: 0; border-radius: 1px; background: #DDE4EF; display: block; }
+progress.barre::-webkit-progress-bar { background: #DDE4EF; border-radius: 1px; }
+progress.barre::-webkit-progress-value { background: var(--bde-lumineux); border-radius: 1px; }
+progress.barre::-moz-progress-bar { background: var(--bde-lumineux); border-radius: 1px; }
+progress.barre.en-tete::-webkit-progress-value { background: var(--bde-nuit); }
+progress.barre.en-tete::-moz-progress-bar { background: var(--bde-nuit); }
+.stat-ligne { display: flex; flex-wrap: wrap; gap: var(--e4) var(--e5); }
+.stat-ligne > div { min-width: 7rem; }
+.stat-ligne .etiquette { font-size: .8rem; color: var(--bde-discret); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---------- 15. Divers ---------- */
+.lien-acces { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+summary { cursor: pointer; font-weight: 700; }
+.liste-controle { list-style: none; padding: 0; margin: 0; }
+.liste-controle li { padding: .45rem 0; border-bottom: 1px solid var(--bde-trait); display: flex; justify-content: space-between; gap: var(--e3); }
+.affiche { text-align: center; padding: var(--e5); border: 2px solid var(--bde-nuit); border-radius: var(--bde-rayon); background: #fff; color: var(--bde-nuit); }
+.affiche img.qr { width: 300px; max-width: 100%; }
+@media print { .no-print, .entete, .pied { display: none !important; } body { background: #fff !important; } .affiche { border: 2px solid #000; } }
+@media (max-width: 575.98px) { .etape { font-size: .75rem; } .accueil-hero { padding: var(--e5) 0; }
+  .choix { grid-template-columns: auto auto minmax(0, 1fr); }
+  .choix .lien-prog { grid-column: 3; margin: .4rem 0 0; white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+
+/* ---------- 16. Composition enrichie (aplats pleins, chiffres réels, rythme de page) ---------- */
+.bandeau-election { background: var(--bde-bleu); color: #fff; font-size: .85rem; }
+.bandeau-election .container { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+.bandeau-election strong { font-family: var(--police-titre); font-weight: 700; }
+.bandeau-election .compte-mini { font-family: var(--police-chiffres); font-weight: 800; }
+.bandeau-election .compte-mini { font-variant-numeric: tabular-nums; }
+.bandeau-election a { color: #fff; font-weight: 700; margin-left: auto; }
+
+.section-teinte { background: var(--bde-teinte); }
+.section-bleu { background: var(--bde-bleu); color: #fff; }
+.section-bleu h2, .section-bleu h3 { color: #fff; }
+.section-bleu .etiquette-section { color: #CFE0FA; }
+.section-bleu p { color: rgba(255, 255, 255, .92); max-width: 60ch; }
+.section-blanche { background: var(--bde-surface); }
+.rubrique { padding: var(--e6) 0; }
+@media (max-width: 767.98px) { .rubrique { padding: var(--e5) 0; } }
+.intro-rubrique { max-width: 46rem; margin-bottom: var(--e5); }
+.intro-rubrique h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+
+.chiffres-cles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--bde-trait); border: 1px solid var(--bde-trait); }
+@media (min-width: 768px) { .chiffres-cles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chiffres-cles > div { padding: var(--e4); background: var(--bde-surface); }
+.chiffres-cles .valeur { font-family: var(--police-chiffres); font-weight: 800; font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.25rem); line-height: 1; color: var(--bde-bleu); font-variant-numeric: tabular-nums; }
+.chiffres-cles .legende { overflow-wrap: anywhere; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bde-discret); margin-top: var(--e2); }
+.chiffres-flottants { margin-top: calc(-1 * var(--e5)); position: relative; }
+
+.parcours { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); counter-reset: etape; }
+.parcours li { border-top: 2px solid var(--bde-nuit); padding-top: var(--e3); counter-increment: etape; }
+.parcours li::before { content: counter(etape, decimal-leading-zero); display: block; font-family: var(--police-titre); font-weight: 700; font-size: 3.25rem; line-height: 1; color: var(--bde-lumineux); margin-bottom: var(--e2); }
+.parcours h3 { font-size: 1.2rem; }
+
+.garanties { display: grid; gap: var(--e5); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.garanties > div { border-top: 2px solid rgba(255, 255, 255, .55); padding-top: var(--e3); }
+.garanties h3 { font-size: 1.3rem; }
+
+.bande-action { background: var(--bde-bleu); color: #fff; padding: var(--e4); border-radius: var(--bde-rayon); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e3); margin-bottom: var(--e5); }
+.bande-action h2 { color: #fff; font-size: 1.5rem; margin: 0 0 .25rem; }
+.bande-action p { margin: 0; color: rgba(255, 255, 255, .92); }
+.bande-action .compte { color: #fff; font-size: 1.25rem; }
+.bande-resultat { background: var(--bde-nuit); color: #fff; padding: var(--e4) var(--e5); border-radius: var(--bde-rayon); margin-bottom: var(--e5); }
+.bande-resultat .etiquette-section { color: #BFD2F2; }
+.bande-resultat .nom { font-family: var(--police-titre); font-weight: 700; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; }
+
+/* Authentification : écran partagé plein cadre (aplat bleu nuit à gauche) */
+.auth-split { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 9rem); margin-top: -1px; }
+@media (min-width: 992px) { .auth-split { grid-template-columns: 5fr 7fr; } }
+.auth-gauche { background: var(--bde-nuit); color: #fff; padding: var(--e6) var(--e5); display: flex; flex-direction: column; justify-content: center; }
+.auth-gauche .etiquette-section { color: #BFD2F2; }
+.auth-gauche h2 { color: #fff; font-size: clamp(1.9rem, 1.2rem + 1.8vw, 2.6rem); max-width: 14ch; margin-bottom: var(--e3); }
+.auth-gauche p { color: rgba(255, 255, 255, .85); }
+.auth-gauche ul { list-style: none; padding: 0; margin: var(--e4) 0 0; }
+.auth-gauche li { padding: .6rem 0; border-top: 1px solid rgba(255, 255, 255, .25); font-weight: 600; }
+.auth-droite { padding: var(--e5) var(--e3); display: flex; align-items: center; justify-content: center; }
+.auth-formulaire { width: 100%; max-width: 30rem; }
+
+.calendrier td:first-child { font-family: var(--police-titre); font-weight: 700; color: var(--bde-nuit); }
+
+/* États vides : bloc explicite avec action, plutôt qu'une simple phrase */
+.vide { background: var(--bde-surface); border: 1px dashed var(--bde-trait-fort); border-radius: var(--bde-rayon); padding: var(--e5); }
+.vide h2 { font-size: 1.4rem; margin-bottom: var(--e2); }
+.vide ol { margin: var(--e3) 0 var(--e4); padding-left: 1.2rem; }
+.vide li { margin-bottom: .25rem; }
+
+/* Tableaux empilés sur téléphone : une ligne devient un bloc libellé / valeur (plus de défilement horizontal) */
+@media (max-width: 767.98px) {
+  .table-empile thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-empile, .table-empile tbody, .table-empile tr, .table-empile td { display: block; width: 100%; }
+  .table-empile tr { border-bottom: 3px solid var(--bde-nuit); padding: .6rem 0; }
+  .table-empile tr:last-child { border-bottom: 0; }
+  .table-empile td { border: 0; padding: .35rem .9rem; }
+  .table-empile td[data-label] { display: block; text-align: left !important; }
+  .table-empile td[data-label]::before { content: attr(data-label); display: block; margin-bottom: .1rem; font-family: var(--police-titre);
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--bde-discret); }
+  .table-empile td:not([data-label]) { text-align: left !important; }
+}
+
+/* ---------- 17. PWA : mise à jour, installation, encoches (mode standalone) ---------- */
+.bandeau-maj { background: var(--bde-lumineux); color: #fff; padding: .6rem var(--e3); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e2) var(--e3); font-weight: 600; }
+.bandeau-maj[hidden], #zone-installation[hidden], #installer-app[hidden], #aide-ios[hidden] { display: none; }
+#zone-installation { padding-bottom: var(--e3); }
+.entete { padding-top: env(safe-area-inset-top, 0); }
+.pied-nuit { padding-bottom: env(safe-area-inset-bottom, 0); }
+.zone-securite { height: var(--e5); }
+@media (display-mode: standalone) { #zone-installation { display: none; } }
+
+/* Bandeau « site de démonstration » (visible uniquement avec BDE_DEMO=True) */
+.bandeau-demo { background: var(--bde-alerte-fond); color: var(--bde-alerte-texte); font-size: .85rem; border-bottom: 1px solid #E8C766; }
+.bandeau-demo .container { padding-top: .45rem; padding-bottom: .45rem; }

@@ -1,0 +1,91 @@
+"""Pages transversales (accueil, aide).
+
+Ce module est la « couche de composition » du projet : il peut dépendre de toutes les applications,
+tandis que `comptes` (socle) ne dépend d'aucune autre application.
+"""
+import hashlib
+import json
+import os
+
+from django.conf import settings
+from django.contrib.staticfiles import finders
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
+
+from campagnes.models import Candidature
+from comptes.models import Role
+from elections.models import Election, InscriptionElectorale
+
+
+def aide(request):
+    return render(request, "comptes/aide.html")
+
+
+def accueil(request):
+    utilisateur = request.user
+    if not utilisateur.is_authenticated:  # page d'accueil publique
+        election = Election.objects.order_by("-debut_vote").first()
+        contexte = {"election": election}
+        if election:  # chiffres réels uniquement (aucune statistique inventée)
+            contexte["nb_inscrits"] = election.inscriptions.count()
+            contexte["nb_listes"] = election.candidatures.filter(statut=Candidature.Statut.VALIDEE).count()
+        return render(request, "comptes/landing.html", contexte)
+    if utilisateur.role == Role.ADMIN:
+        return redirect("elections:liste")
+    inscriptions = (InscriptionElectorale.objects.filter(electeur=utilisateur)
+                    .select_related("election").order_by("-election__debut_vote"))
+    candidatures = []
+    if utilisateur.role == Role.DIRECTEUR:
+        candidatures = (Candidature.objects.filter(directeur=utilisateur)
+                        .select_related("election", "programme").order_by("-election__debut_vote"))
+    return render(request, "comptes/accueil.html", {"inscriptions": inscriptions, "candidatures": candidatures})
+
+
+# ----------------------------------------------------------------------------- PWA
+# Fichiers statiques PUBLICS pré-chargés par le service worker (aucune page, aucune donnée personnelle).
+PRECACHE_STATIQUE = [
+    "css/bootstrap.min.css", "css/bde.css", "js/bootstrap.bundle.min.js", "js/app.js",
+    "fonts/manrope-latin-wght-normal.woff2", "fonts/manrope-latin-ext-wght-normal.woff2",
+    "fonts/space-grotesk-latin-wght-normal.woff2", "fonts/space-grotesk-latin-ext-wght-normal.woff2",
+    "img/logo.svg", "img/logo-blanc.svg", "img/icons/icon-192.png",
+]
+
+
+def _version_pwa():
+    """Change dès qu'un fichier précaché change : le navigateur détecte alors la mise à jour du service worker."""
+    h = hashlib.sha1(settings.BDE_VERSION.encode())
+    for chemin in PRECACHE_STATIQUE:
+        fichier = finders.find(chemin)
+        if fichier:
+            h.update(f"{chemin}:{os.path.getmtime(fichier)}:{os.path.getsize(fichier)}".encode())
+    return h.hexdigest()[:12]
+
+
+def manifeste(request):
+    icones = [
+        {"src": static("img/icons/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": static("img/icons/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": static("img/icons/icon-maskable-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ]
+    donnees = {
+        "id": "/", "name": "BDE-Vote", "short_name": "BDE-Vote", "lang": "fr", "dir": "ltr",
+        "description": "Élection du Bureau des Étudiants : consultez les listes, votez en secret.",
+        "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
+        "background_color": "#F4F6FA", "theme_color": "#142D4E", "categories": ["education", "utilities"],
+        "icons": icones,
+    }
+    return HttpResponse(json.dumps(donnees, ensure_ascii=False), content_type="application/manifest+json; charset=utf-8")
+
+
+def service_worker(request):
+    reponse = render(request, "pwa/sw.js", {"version": _version_pwa(), "precache": [static(c) for c in PRECACHE_STATIQUE]},
+                     content_type="application/javascript; charset=utf-8")
+    reponse["Service-Worker-Allowed"] = "/"
+    reponse["Cache-Control"] = "no-cache"
+    return reponse
+
+
+def hors_ligne(request):
+    """Page générique (aucune donnée personnelle) servie par le service worker quand le réseau est coupé."""
+    return render(request, "pwa/hors_ligne.html")

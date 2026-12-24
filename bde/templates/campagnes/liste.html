@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block titre %}Listes candidates{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">{{ election.titre }} · {{ election.annee_universitaire }}</p><h1 class="mb-1">Listes candidates</h1>
+<p class="text-secondary mb-0">Présentées par ordre alphabétique, de façon strictement identique.</p></div>
+{% if candidatures %}
+<div class="table-responsive table-carte"><table class="table table-empile align-middle"><thead><tr><th>Liste</th><th>Slogan</th>{% if user.est_admin %}<th>Statut</th>{% endif %}<th></th></tr></thead><tbody>
+{% for c in candidatures %}<tr>
+<td><div class="d-flex align-items-center gap-3">{% if c.logo %}<img class="logo-liste" src="{% url 'campagnes:logo' c.pk %}" alt="Logo de {{ c.nom }}">{% else %}<span class="marque-liste" aria-hidden="true">{{ c.nom|slice:":1"|upper }}</span>{% endif %}<span class="fw-bold fs-5">{{ c.nom }}</span></div></td>
+<td class="text-secondary" data-label="Slogan">{% if c.slogan %}« {{ c.slogan }} »{% endif %}</td>
+{% if user.est_admin %}<td data-label="Statut"><span class="badge text-bg-{{ c.badge }}">{{ c.get_statut_display }}</span></td>{% endif %}
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'campagnes:detail' c.pk %}">Voir le programme</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="text-secondary">Aucune liste validée pour le moment.</p>{% endif %}
+{% endblock %}

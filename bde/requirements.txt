@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+psycopg[binary]>=3.2      # PostgreSQL (défaut)
+# mysqlclient>=2.2         # décommenter pour MySQL
+openpyxl>=3.1              # import Excel (.xlsx)
+Pillow>=10.0               # validation des logos
+whitenoise>=6.6            # fichiers statiques en production
+gunicorn>=22.0             # serveur WSGI (déploiement)
+segno>=1.6              # QR code d'accès
+redis>=5.0                 # cache partagé (REDIS_URL) : obligatoire avec plusieurs processus
+cryptography>=42.0         # chiffrement des sauvegardes (scripts/sauvegarde.py)

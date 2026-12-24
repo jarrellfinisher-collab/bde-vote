@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% block titre %}Mon espace{% endblock %}
+{% block contenu %}
+<div class="titre-page"><p class="etiquette-section">Mon espace</p><h1 class="mb-0">Bonjour {{ user.prenom }}</h1></div>
+
+{% if candidatures %}
+<section class="bloc"><h2>Mes listes</h2>
+<div class="table-responsive table-carte"><table class="table table-empile align-middle">
+<thead><tr><th>Liste</th><th>Élection</th><th>Candidature</th><th>Programme</th><th></th></tr></thead><tbody>
+{% for c in candidatures %}<tr><td class="fw-bold" data-label="Liste">{{ c.nom }}</td><td data-label="Élection">{{ c.election.titre }}</td>
+<td data-label="Candidature"><span class="badge text-bg-{{ c.badge }}">{{ c.get_statut_display }}</span></td>
+<td data-label="Programme">{% if c.programme %}<span class="badge text-bg-{{ c.programme.badge }}">{{ c.programme.get_statut_display }}</span>{% endif %}</td>
+<td class="text-end"><a class="btn btn-sm btn-primary" href="{% url 'campagnes:detail' c.pk %}">Gérer ma liste</a></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endif %}
+
+{% for ins in inscriptions %}{% if ins.election.vote_en_cours and not ins.a_vote %}
+<div class="bande-action"><div><h2>Le vote est ouvert</h2><p>{{ ins.election.titre }} : vous n'avez pas encore voté. Le vote se termine le {{ ins.election.fin_vote|date:"d/m/Y à H:i" }}.</p></div>
+  <a class="btn btn-clair btn-lg" href="{% url 'vote:voter' ins.election.pk %}">Voter maintenant</a></div>
+{% endif %}{% endfor %}
+
+<section class="bloc"><h2>Mes élections</h2>
+{% if inscriptions %}
+<div class="table-responsive table-carte"><table class="table table-empile align-middle">
+<thead><tr><th>Élection</th><th>Avancement</th><th>Vote</th><th>Votre participation</th><th></th></tr></thead><tbody>
+{% for ins in inscriptions %}<tr>
+<td data-label="Élection"><div class="fw-bold">{{ ins.election.titre }}</div><div class="small text-secondary">Année {{ ins.election.annee_universitaire }}</div></td>
+<td data-label="Avancement"><span class="badge text-bg-{{ ins.election.badge }}">{{ ins.election.get_statut_display }}</span><div class="small text-secondary mt-1">{{ ins.election.etape_libelle }}</div></td>
+<td class="small" data-label="Vote">{{ ins.election.debut_vote|date:"d/m/Y H:i" }}<br>→ {{ ins.election.fin_vote|date:"d/m/Y H:i" }}
+  {% include '_echeance.html' with election=ins.election classe="mt-2" classe_petit="text-secondary" %}</td>
+<td data-label="Votre participation">{% if ins.a_vote %}<strong>A voté</strong>{% elif ins.election.vote_en_cours %}Pas encore voté{% else %}—{% endif %}</td>
+<td class="text-end text-nowrap">
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'campagnes:liste' ins.election.pk %}">Listes et programmes</a>
+  {% if ins.election.statut == 'publie' %}<a class="btn btn-sm btn-primary" href="{% url 'resultats:voir' ins.election.pk %}">Résultats</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="text-secondary">Vous n'êtes inscrit(e) sur aucune liste électorale pour le moment. Contactez l'administration si vous pensez qu'il s'agit d'une erreur.</p>{% endif %}
+</section>
+{% endblock %}
