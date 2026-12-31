@@ -51,6 +51,14 @@ Le fichier `.gitignore` exclut déjà `.env`, `media/`, `db.sqlite3` et `staticf
 
 La clé secrète est générée automatiquement. Les variables importantes sont dans `render.yaml` : `BDE_DEMO=True` (site de démonstration), `BDE_2FA_ADMIN=False` (le mot de passe administrateur étant public, la double authentification serait sans objet), `DJANGO_DEBUG=False`.
 
+## Mettre à jour le site après une modification
+```powershell
+git add .
+git commit -m "Mise à jour"
+git push
+```
+Render redéploie automatiquement à chaque `git push`.
+
 ## Étape 4 — Essayer
 Ouvrez l'adresse (patientez ~1 minute si le site dormait). Connectez-vous avec `ADMIN01`, `DIR01` ou `ETU001` (mot de passe `Demo-Passw0rd!`).
 
@@ -79,5 +87,6 @@ Supprimez le service sur Render et le projet sur Neon (le site contient des comp
 
 ## Sécurité du déploiement : points à connaître
 - L'adresse IP des visiteurs n'est pas exploitable derrière Render (chaîne de proxys non garantie par la documentation) : `DJANGO_TRUSTED_PROXIES` reste à 0. Conséquence : la limitation d'envoi d'e-mails d'activation est **partagée par tous les visiteurs** (5 demandes / 10 min).
+- Le site de démonstration n'est pas référencé par les moteurs de recherche (`robots.txt`, en-tête et balise `noindex`) : les identifiants publics affichés dans le bandeau ne doivent pas se retrouver dans les résultats de recherche. Cela n'empêche pas quelqu'un qui connaît l'adresse de l'ouvrir.
 - Le verrouillage de connexion est actif (par matricule) ; il est donc possible, sur ce site de démonstration, de verrouiller temporairement un compte en saisissant 5 mauvais mots de passe.
 - Un vrai site demanderait : `BDE_DEMO=False`, une 2FA active, un SMTP réel, un stockage durable des fichiers, et `docs/EXPLOITATION.md`.

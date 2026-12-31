@@ -61,3 +61,21 @@ class ModeDemonstrationTests(TestCase):
         self.assertEqual(self.client.get("/aide/").status_code, 301)
         self.assertEqual(self.client.get(reverse("pwa_hors_ligne")).status_code, 200)
         self.assertEqual(self.client.get("/aide/", secure=True).status_code, 200)
+
+
+class IndexationTests(TestCase):
+    @override_settings(BDE_DEMO=True)
+    def test_site_de_demo_non_indexable(self):
+        r = self.client.get("/robots.txt")
+        self.assertEqual(r.content.decode(), "User-agent: *\nDisallow: /\n")
+        page = self.client.get(reverse("accueil"))
+        self.assertEqual(page["X-Robots-Tag"], "noindex, nofollow, noarchive")
+        self.assertContains(page, 'name="robots" content="noindex')
+
+    @override_settings(BDE_DEMO=False)
+    def test_site_normal_exclut_seulement_les_zones_privees(self):
+        corps = self.client.get("/robots.txt").content.decode()
+        self.assertNotIn("Disallow: /\n", corps)
+        for zone in ("/vote/", "/resultats/", "/gestion-django/"):
+            self.assertIn(f"Disallow: {zone}", corps)
+        self.assertNotIn("X-Robots-Tag", self.client.get(reverse("accueil")))

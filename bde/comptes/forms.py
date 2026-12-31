@@ -1,5 +1,7 @@
 from django import forms
-from django.contrib.auth.forms import (AuthenticationForm, BaseUserCreationForm,
+from django.conf import settings
+from django.urls import reverse
+from django.contrib.auth.forms import (AuthenticationForm, SetPasswordForm, BaseUserCreationForm,
                                        PasswordChangeForm, PasswordResetForm,
                                        UserChangeForm)
 
@@ -19,11 +21,27 @@ class ConnexionForm(BootstrapMixin, AuthenticationForm):
         return self.cleaned_data["username"].strip().upper()
 
 
+class NouveauMdpForm(BootstrapMixin, SetPasswordForm):
+    """Choix du mot de passe depuis le lien d'activation (même style que les autres formulaires)."""
+
+
 class ChangerMdpForm(BootstrapMixin, PasswordChangeForm):
     pass
 
 
-class ActivationForm(BootstrapMixin, PasswordResetForm):
+class LienDemoMixin:
+    """Mode démonstration : mémorise le lien d'activation pour l'afficher à l'écran (aucun e-mail réel n'est livré
+    sur un site de démonstration). Jamais actif hors BDE_DEMO."""
+
+    def send_mail(self, subject_template_name, email_template_name, context, from_email, to_email, html_email_template_name=None):
+        if settings.BDE_DEMO:
+            lien = (f"{context['protocol']}://{context['domain']}"
+                    + reverse("comptes:activation_confirmer", kwargs={"uidb64": context["uid"], "token": context["token"]}))
+            self.liens_demo = getattr(self, "liens_demo", []) + [lien]
+        super().send_mail(subject_template_name, email_template_name, context, from_email, to_email, html_email_template_name)
+
+
+class ActivationForm(LienDemoMixin, BootstrapMixin, PasswordResetForm):
     """Activation / réinitialisation par e-mail.
 
     Contrairement au formulaire standard, accepte aussi les comptes importés
@@ -34,7 +52,7 @@ class ActivationForm(BootstrapMixin, PasswordResetForm):
         return Utilisateur._default_manager.filter(email__iexact=email, is_active=True)
 
 
-class InscriptionForm(BootstrapMixin, PasswordResetForm):
+class InscriptionForm(LienDemoMixin, BootstrapMixin, PasswordResetForm):
     """Création de compte étudiant.
 
     L'étudiant doit déjà figurer dans les fichiers importés par l'administration : le matricule ET l'e-mail

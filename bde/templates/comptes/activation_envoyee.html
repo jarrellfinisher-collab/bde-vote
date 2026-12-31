@@ -1,4 +1,6 @@
 {% extends 'comptes/auth_layout.html' %}{% block titre %}Vérifiez vos e-mails{% endblock %}
 {% block formulaire %}<h1 class="h3">Vérifiez votre boîte e-mail</h1>
 <p class="text-secondary">Si les informations saisies correspondent à un compte, un e-mail contenant un lien d'activation vient d'être envoyé. Regardez aussi dans vos courriers indésirables. Le lien est valable plusieurs jours.</p>
+{% if liens_demo %}<div class="alert alert-warning"><strong>Mode démonstration.</strong> Aucun e-mail réel n'est envoyé sur ce site : voici le lien qui se trouverait dans l'e-mail.
+{% for lien in liens_demo %}<p class="mt-2 mb-0"><a class="btn btn-primary" href="{{ lien }}">Choisir mon mot de passe</a></p>{% endfor %}</div>{% endif %}
 <a class="btn btn-outline-primary" href="{% url 'comptes:connexion' %}">Retour à la connexion</a>{% endblock %}

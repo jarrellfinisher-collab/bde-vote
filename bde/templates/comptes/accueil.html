@@ -21,13 +21,13 @@
 <section class="bloc"><h2>Mes élections</h2>
 {% if inscriptions %}
 <div class="table-responsive table-carte"><table class="table table-empile align-middle">
-<thead><tr><th>Élection</th><th>Avancement</th><th>Vote</th><th>Votre participation</th><th></th></tr></thead><tbody>
+<thead><tr><th>Élection</th><th>Avancement</th><th>Vote</th><th>Participation</th><th></th></tr></thead><tbody>
 {% for ins in inscriptions %}<tr>
 <td data-label="Élection"><div class="fw-bold">{{ ins.election.titre }}</div><div class="small text-secondary">Année {{ ins.election.annee_universitaire }}</div></td>
 <td data-label="Avancement"><span class="badge text-bg-{{ ins.election.badge }}">{{ ins.election.get_statut_display }}</span><div class="small text-secondary mt-1">{{ ins.election.etape_libelle }}</div></td>
 <td class="small" data-label="Vote">{{ ins.election.debut_vote|date:"d/m/Y H:i" }}<br>→ {{ ins.election.fin_vote|date:"d/m/Y H:i" }}
   {% include '_echeance.html' with election=ins.election classe="mt-2" classe_petit="text-secondary" %}</td>
-<td data-label="Votre participation">{% if ins.a_vote %}<strong>A voté</strong>{% elif ins.election.vote_en_cours %}Pas encore voté{% else %}—{% endif %}</td>
+<td data-label="Participation">{% if ins.a_vote %}<strong>A voté</strong>{% elif ins.election.vote_en_cours %}Pas encore voté{% else %}—{% endif %}</td>
 <td class="text-end text-nowrap">
   <a class="btn btn-sm btn-outline-primary" href="{% url 'campagnes:liste' ins.election.pk %}">Listes et programmes</a>
   {% if ins.election.statut == 'publie' %}<a class="btn btn-sm btn-primary" href="{% url 'resultats:voir' ins.election.pk %}">Résultats</a>{% endif %}</td></tr>{% endfor %}

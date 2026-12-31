@@ -16,6 +16,8 @@ class EnTetesSecuriteMiddleware:
         reponse = self.get_response(request)
         if not request.path.startswith("/" + settings.ADMIN_URL):
             reponse.headers.setdefault("Content-Security-Policy", self.CSP)
+        if settings.BDE_DEMO:
+            reponse.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"  # démo : ne pas référencer
         reponse.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         if request.user.is_authenticated:
             reponse.headers["Cache-Control"] = "no-store, private"

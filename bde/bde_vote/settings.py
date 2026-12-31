@@ -54,7 +54,7 @@ if _hote_render:
 # Les comptes de démonstration ont un mot de passe public : ne JAMAIS activer pour une vraie élection.
 BDE_DEMO = env_bool("BDE_DEMO", False)
 BDE_NOM = os.environ.get("BDE_NOM", "Bureau des Étudiants")
-BDE_ETABLISSEMENT = os.environ.get("BDE_ETABLISSEMENT", "Votre établissement")
+BDE_ETABLISSEMENT = os.environ.get("BDE_ETABLISSEMENT", "Dakar Institute of Technology")
 BDE_VERSION = os.environ.get("BDE_VERSION", "2")  # incrémenter force la mise à jour du service worker
 ADMIN_URL = os.environ.get("DJANGO_ADMIN_URL", "gestion-django/").strip("/") + "/"
 

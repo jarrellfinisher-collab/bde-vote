@@ -52,10 +52,15 @@ PRECACHE_STATIQUE = [
 ]
 
 
+def _fichiers_precache():
+    from .context import logo_dit
+    return PRECACHE_STATIQUE + ([logo_dit()] if logo_dit() else [])
+
+
 def _version_pwa():
     """Change dès qu'un fichier précaché change : le navigateur détecte alors la mise à jour du service worker."""
     h = hashlib.sha1(settings.BDE_VERSION.encode())
-    for chemin in PRECACHE_STATIQUE:
+    for chemin in _fichiers_precache():
         fichier = finders.find(chemin)
         if fichier:
             h.update(f"{chemin}:{os.path.getmtime(fichier)}:{os.path.getsize(fichier)}".encode())
@@ -79,7 +84,7 @@ def manifeste(request):
 
 
 def service_worker(request):
-    reponse = render(request, "pwa/sw.js", {"version": _version_pwa(), "precache": [static(c) for c in PRECACHE_STATIQUE]},
+    reponse = render(request, "pwa/sw.js", {"version": _version_pwa(), "precache": [static(c) for c in _fichiers_precache()]},
                      content_type="application/javascript; charset=utf-8")
     reponse["Service-Worker-Allowed"] = "/"
     reponse["Cache-Control"] = "no-cache"
@@ -89,3 +94,13 @@ def service_worker(request):
 def hors_ligne(request):
     """Page générique (aucune donnée personnelle) servie par le service worker quand le réseau est coupé."""
     return render(request, "pwa/hors_ligne.html")
+
+
+def robots_txt(request):
+    """Site de démonstration : aucune indexation (le bandeau affiche des identifiants publics). Sinon : zones privées exclues."""
+    if settings.BDE_DEMO:
+        corps = "User-agent: *\nDisallow: /\n"
+    else:
+        zones = ["/gestion-django/", "/elections/", "/vote/", "/resultats/", "/listes/", "/comptes/"]
+        corps = "User-agent: *\n" + "".join(f"Disallow: {z}\n" for z in zones)
+    return HttpResponse(corps, content_type="text/plain; charset=utf-8")

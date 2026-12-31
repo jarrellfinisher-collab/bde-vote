@@ -1,0 +1,9 @@
+Dossier réservé au logo OFFICIEL du Dakar Institute of Technology (DIT).
+
+Déposez ici le fichier fourni par le DIT, sous l'un de ces noms exacts :
+    logo-dit.svg   (à privilégier : net à toutes les tailles)
+    logo-dit.png   (fond transparent, 600 px de large minimum)
+    logo-dit.webp
+
+Il apparaît alors automatiquement : en-tête, pied de page et application mobile (voir docs/LOGO_DIT.md).
+Ne redessinez pas, ne déformez pas et ne recolorez pas le logo.

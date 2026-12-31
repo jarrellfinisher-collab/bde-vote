@@ -33,7 +33,8 @@ class SimulationTests(TestCase):
         lancer("simuler_vote", "--graine", "3", "--taux", "40")
         self.assertEqual(Bulletin.objects.count(), n)
         lancer("simuler_vote", "--graine", "4", "--taux", "100")
-        self.assertEqual(Bulletin.objects.count(), InscriptionElectorale.objects.count())
+        # 100 % des comptes ACTIVÉS : les 3 comptes NEW01-03 (sans mot de passe) restent disponibles pour la démonstration
+        self.assertEqual(Bulletin.objects.count(), InscriptionElectorale.objects.count() - 3)
 
     def test_publication_complete_et_resultats_visibles(self):
         sortie = lancer("simuler_vote", "--graine", "5", "--publier")

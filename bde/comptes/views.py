@@ -10,7 +10,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from . import totp
 from .evenements import evenement_securite
 from .models import Role
-from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordResetView
+from django.conf import settings
+from django.contrib.auth.views import LoginView, PasswordChangeView, PasswordResetDoneView, PasswordResetView
 from django.core.cache import cache
 from django.urls import reverse_lazy
 
@@ -84,7 +85,26 @@ class LimiteDemandesMixin:
         return super().post(request, *args, **kwargs)
 
 
-class InscriptionView(LimiteDemandesMixin, PasswordResetView):
+class AfficherLienDemoMixin:
+    """Mode démonstration : transmet le lien d'activation à la page « e-mail envoyé » (via la session)."""
+
+    def form_valid(self, form):
+        reponse = super().form_valid(form)
+        if settings.BDE_DEMO and getattr(form, "liens_demo", None):
+            self.request.session["liens_demo"] = form.liens_demo
+        return reponse
+
+
+class ActivationEnvoyeeView(PasswordResetDoneView):
+    template_name = "comptes/activation_envoyee.html"
+
+    def get_context_data(self, **kwargs):
+        contexte = super().get_context_data(**kwargs)
+        contexte["liens_demo"] = self.request.session.pop("liens_demo", []) if settings.BDE_DEMO else []
+        return contexte
+
+
+class InscriptionView(AfficherLienDemoMixin, LimiteDemandesMixin, PasswordResetView):
     form_class = InscriptionForm
     template_name = "comptes/inscription.html"
     email_template_name = "comptes/activation_email.txt"
@@ -92,7 +112,7 @@ class InscriptionView(LimiteDemandesMixin, PasswordResetView):
     success_url = reverse_lazy("comptes:activation_envoyee")
 
 
-class ActivationView(LimiteDemandesMixin, PasswordResetView):
+class ActivationView(AfficherLienDemoMixin, LimiteDemandesMixin, PasswordResetView):
     form_class = ActivationForm
     template_name = "comptes/activation_form.html"
     email_template_name = "comptes/activation_email.txt"

@@ -65,7 +65,7 @@ class Command(BaseCommand):
                 InscriptionElectorale.objects.filter(election=election).delete()
                 Candidature.objects.filter(election=election).delete()  # supprime aussi programmes et membres
                 election.delete()
-            Utilisateur.objects.filter(matricule__regex=r"^(DIR0[1-3]|ETU0[0-9]{2})$").delete()
+            Utilisateur.objects.filter(matricule__regex=r"^(DIR0[1-3]|ETU0[0-9]{2}|NEW0[1-3])$").delete()
         self.stdout.write("Démonstration précédente supprimée.")
 
     def handle(self, *args, **options):
@@ -75,7 +75,22 @@ class Command(BaseCommand):
             self._supprimer_demo()
         if Election.objects.filter(titre=TITRE).exists():
             if options["si_absente"]:
-                self.stdout.write("Démonstration déjà présente : rien à faire.")
+                # Complète les anciennes démonstrations avec les comptes à activer.
+                if settings.BDE_DEMO:
+                    election = Election.objects.filter(titre=TITRE).first()
+                    with transaction.atomic():
+                        for i in range(1, 4):
+                            matricule = f"NEW{i:02d}"
+                            email = f"new{i:02d}@example.sn"
+                            if Utilisateur.objects.filter(matricule=matricule).exists():
+                                continue
+                            if Utilisateur.objects.filter(email=email).exists():
+                                continue
+                            utilisateur = Utilisateur.objects.create_user(
+                                matricule, None, nom="Diop", prenom=f"Démo {i}",
+                                email=email, filiere=FILIERES[i - 1])
+                            InscriptionElectorale.objects.create(election=election, electeur=utilisateur)
+                self.stdout.write("Démonstration déjà présente : mise à jour des comptes à activer si nécessaire.")
                 return
             raise CommandError("La démonstration existe déjà (relancez avec --reinitialiser pour la refaire).")
         rng = random.Random(2026)
@@ -106,9 +121,16 @@ class Command(BaseCommand):
                     f"ETU{i:03d}", MDP, nom=rng.choice(NOMS), prenom=rng.choice(PRENOMS),
                     email=f"etu{i:03d}@example.sn", filiere=rng.choice(FILIERES))
                 InscriptionElectorale.objects.create(election=election, electeur=u)
+            # Étudiants inscrits sur la liste électorale mais SANS mot de passe : pour montrer « Créer mon compte »
+            for i in range(1, 4):
+                u = Utilisateur.objects.create_user(
+                    f"NEW{i:02d}", None, nom=rng.choice(NOMS), prenom=rng.choice(PRENOMS),
+                    email=f"new{i:02d}@example.sn", filiere=rng.choice(FILIERES))
+                InscriptionElectorale.objects.create(election=election, electeur=u)
         self.stdout.write(self.style.SUCCESS("Démonstration créée."))
         self.stdout.write(f"  Administrateur : ADMIN01 / {MDP}")
         self.stdout.write(f"  Directeurs     : DIR01, DIR02, DIR03 / {MDP}")
         self.stdout.write(f"  Étudiants      : ETU001 … ETU040 / {MDP}")
+        self.stdout.write("  À activer (essai de « Créer mon compte ») : NEW01, NEW02, NEW03 avec l'e-mail new01@example.sn, new02@example.sn, new03@example.sn")
         if not options["ouvert"]:
             self.stdout.write("  Le vote est prêt : connectez-vous en ADMIN01 et cliquez sur « Ouvrir le vote ».")

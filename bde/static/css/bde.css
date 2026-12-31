@@ -339,18 +339,26 @@ summary { cursor: pointer; font-weight: 700; }
 .vide ol { margin: var(--e3) 0 var(--e4); padding-left: 1.2rem; }
 .vide li { margin-bottom: .25rem; }
 
-/* Tableaux empilés sur téléphone : une ligne devient un bloc libellé / valeur (plus de défilement horizontal) */
+/* Tableaux sur téléphone : chaque ligne devient une fiche en GRILLE (plusieurs champs côte à côte) */
 @media (max-width: 767.98px) {
   .table-empile thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .table-empile, .table-empile tbody, .table-empile tr, .table-empile td { display: block; width: 100%; }
-  .table-empile tr { border-bottom: 3px solid var(--bde-nuit); padding: .6rem 0; }
+  .table-empile, .table-empile tbody { display: block; width: 100%; }
+  .table-empile tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr)); gap: .15rem .75rem; align-items: start;
+    padding: .7rem .85rem; border-bottom: 1px solid var(--bde-trait-fort); }
   .table-empile tr:last-child { border-bottom: 0; }
-  .table-empile td { border: 0; padding: .35rem .9rem; }
-  .table-empile td[data-label] { display: block; text-align: left !important; }
-  .table-empile td[data-label]::before { content: attr(data-label); display: block; margin-bottom: .1rem; font-family: var(--police-titre);
-    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--bde-discret); }
-  .table-empile td:not([data-label]) { text-align: left !important; }
+  .table-empile td { display: block; border: 0; padding: .15rem 0; min-width: 0; text-align: left !important; overflow-wrap: anywhere; }
+  .table-empile td:first-child { grid-column: 1 / -1; font-weight: 700; font-size: 1.05rem; order: -1; }
+  .table-empile td:first-child::before { display: none !important; }   /* le titre de la fiche n'a pas besoin d'étiquette */
+  .table-empile td:not([data-label]) { grid-column: 1 / -1; }
+  .table-empile td[data-label="Vote"], .table-empile td[data-label="Période de vote"], .table-empile td[data-label="Slogan"], .table-empile td[data-label="Détail"] { grid-column: 1 / -1; order: 1; }
+  .table-empile td:not([data-label]):not(:first-child) { order: 2; }
+  .table-empile td[data-label]::before { content: attr(data-label); display: block; font-family: var(--police-titre); font-size: .7rem;
+    letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--bde-discret); }
+  .table-empile td[data-label="Slogan"]::before { display: none; }
+  .table-empile .btn { margin: .15rem .25rem .15rem 0; }
+  .table-empile .compte { font-size: 1.3rem; }
 }
+
 
 /* ---------- 17. PWA : mise à jour, installation, encoches (mode standalone) ---------- */
 .bandeau-maj { background: var(--bde-lumineux); color: #fff; padding: .6rem var(--e3); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e2) var(--e3); font-weight: 600; }
@@ -364,3 +372,70 @@ summary { cursor: pointer; font-weight: 700; }
 /* Bandeau « site de démonstration » (visible uniquement avec BDE_DEMO=True) */
 .bandeau-demo { background: var(--bde-alerte-fond); color: var(--bde-alerte-texte); font-size: .85rem; border-bottom: 1px solid #E8C766; }
 .bandeau-demo .container { padding-top: .45rem; padding-bottom: .45rem; }
+
+
+/* ---------- 18. Téléphone : compact, horizontal, façon application ---------- */
+.indice-defilement { display: none; }
+@media (max-width: 767.98px) {
+  /* rythme vertical */
+  .titre-page { margin-top: -1.5rem; margin-bottom: 1.25rem; padding-top: 1.25rem; padding-bottom: 1rem; }
+  .titre-page h1 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2rem); }
+  .titre-page .etiquette-section { margin-bottom: .25rem; }
+  .bloc { margin-bottom: 1.5rem; padding-top: .75rem; }
+  .bloc > h2 { margin-bottom: .6rem; }
+  .rubrique { padding: 2.25rem 0; }
+  .intro-rubrique { margin-bottom: 1.25rem; }
+  .accueil-hero { padding: 2rem 0 2.25rem; }
+  .accueil-hero .chapo { font-size: 1.02rem; }
+  .pied-nuit { font-size: .85rem; }
+  .pied-nuit.pt-5 { padding-top: 1.75rem !important; }
+  .zone-securite { height: 1rem; }
+
+  /* bandeau d'élection : une ligne compacte */
+  .bandeau-election { font-size: .78rem; }
+  .bandeau-election .container { gap: .1rem 1rem; padding-top: .35rem; padding-bottom: .35rem; }
+  .bandeau-election a { margin-left: 0; }
+
+  /* boutons côte à côte */
+  .boutons-duo { display: flex; gap: .5rem; flex-wrap: nowrap; }
+  .boutons-duo .btn { flex: 1 1 0; min-width: 0; padding-left: .4rem; padding-right: .4rem; white-space: normal; font-size: .95rem; }
+
+  /* fiches clé / valeur : libellé à gauche, valeur à droite (au lieu d'une colonne unique) */
+  dl.fiche { grid-template-columns: max-content minmax(0, 1fr); gap: .25rem 1rem; }
+  dl.fiche dt { font-size: .8rem; }
+  .encart-election { padding: 1rem; }
+  .encart-election dl.fiche { margin-bottom: 1rem !important; }
+
+  /* chiffres clés compacts */
+  .chiffres-cles > div { padding: .8rem .9rem; }
+  .chiffres-cles .valeur { font-size: 1.9rem; }
+  .chiffres-cles .legende { font-size: .7rem; margin-top: .3rem; }
+  .stat-ligne { gap: .6rem 1.25rem; }
+  .stat-ligne > div { min-width: 0; }
+  .chiffre-grand { font-size: 1.75rem; }
+
+  /* parcours et garanties : on fait glisser (cartes à demi visibles, rien n'est caché) */
+  .parcours, .garanties { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .75rem;
+    margin-inline: -.75rem; padding: 0 .75rem .8rem; -webkit-overflow-scrolling: touch; }
+  .parcours li, .garanties > div { flex: 0 0 76%; scroll-snap-align: start; }
+  .parcours li::before { font-size: 2.4rem; }
+  .garanties > div { border-top-width: 2px; }
+  .indice-defilement { display: block; font-size: .78rem; color: var(--bde-discret); margin: -.5rem 0 .75rem; }
+  .section-bleu .indice-defilement { color: rgba(255, 255, 255, .8); }
+
+  /* authentification : formulaire en haut de l'écran */
+  .auth-split { min-height: 0; }
+  .auth-droite { align-items: flex-start; padding: 1.25rem .75rem 2rem; }
+}
+.bandeau-demo summary { list-style: none; cursor: pointer; }
+.bandeau-demo summary::-webkit-details-marker { display: none; }
+.bandeau-demo-lien { text-decoration: underline; font-weight: 700; }
+
+/* ---------- 19. Logo institutionnel (DIT) : tuile blanche, proportions d'origine, zone de protection ---------- */
+.logo-dit { display: inline-flex; align-items: center; background: #fff; border-radius: var(--bde-rayon); padding: .3rem .55rem; margin-left: .75rem; line-height: 0; }
+.logo-dit img { height: 34px; width: auto; max-width: 140px; object-fit: contain; display: block; }
+.logo-dit-pied { margin-left: 0; padding: .5rem .75rem; }
+.logo-dit-pied img { height: 44px; max-width: 200px; }
+.entete .navbar-brand { margin-right: 0; }
+.entete .logo-dit { margin-right: auto; }   /* le logo reste contre la marque, le bouton du menu part à droite */
+@media (max-width: 575.98px) { .logo-dit { margin-left: .5rem; padding: .2rem .4rem; } .logo-dit img { height: 26px; max-width: 96px; } }

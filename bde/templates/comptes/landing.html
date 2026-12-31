@@ -3,10 +3,10 @@
 {% block page %}
 <section class="bande-nuit accueil-hero"><div class="container"><div class="row gy-5 gx-lg-5 align-items-center">
   <div class="col-lg-7">
-    <p class="etiquette-section">Élection du Bureau des Étudiants</p>
+    <p class="etiquette-section">Élection du Bureau des Étudiants · {{ BDE_ETABLISSEMENT }}</p>
     <h1 class="mb-4">Votre voix compte.<span class="sous-titre-hero">Votez en ligne, en toute confiance.</span></h1>
     <p class="chapo mb-4">Consultez les listes et leurs programmes, puis votez depuis votre téléphone ou votre ordinateur : une seule fois, de manière anonyme, pendant la période officielle du scrutin.</p>
-    <div class="d-flex flex-wrap gap-2">
+    <div class="d-flex flex-wrap gap-2 boutons-duo">
       <a class="btn btn-clair btn-lg" href="{% url 'comptes:connexion' %}">Se connecter</a>
       <a class="btn btn-contour-clair btn-lg" href="{% url 'comptes:inscription' %}">Créer mon compte</a>
     </div>
@@ -46,6 +46,7 @@
 <section class="rubrique"><div class="container">
   <div class="intro-rubrique"><p class="etiquette-section">Comment ça marche</p><h2>Voter en quatre étapes</h2>
     <p class="text-secondary mb-0">Du compte au résultat, chaque étape est expliquée à l'écran. Il faut compter moins de deux minutes pour voter.</p></div>
+  <p class="indice-defilement">Faites glisser pour voir les étapes →</p>
   <ol class="parcours">
     <li><h3>Créez votre compte</h3><p class="text-secondary mb-0">Avec votre matricule et l'e-mail communiqué à l'administration, vous recevez un lien pour choisir votre mot de passe.</p></li>
     <li><h3>Découvrez les listes</h3><p class="text-secondary mb-0">Consultez les programmes validés, les membres de chaque liste et leurs documents.</p></li>
@@ -56,6 +57,7 @@
 <section class="section-bleu rubrique"><div class="container">
   <div class="intro-rubrique"><p class="etiquette-section">Nos garanties</p><h2>Un vote secret, par conception.</h2>
     <p class="mb-0">Le système sait <em>que</em> vous avez voté. Il ne sait pas <em>pour qui</em>. Les deux informations sont enregistrées séparément, sans aucun lien entre elles.</p></div>
+  <p class="indice-defilement">Faites glisser pour voir les garanties →</p>
   <div class="garanties">
     <div><h3>Vote secret</h3><p class="mb-0">Le bulletin ne contient ni identité, ni date, ni numéro séquentiel qui permettrait de le rapprocher d'un électeur.</p></div>
     <div><h3>Une personne, une voix</h3><p class="mb-0">Seuls les étudiants inscrits sur la liste électorale votent, une seule fois, et seulement pendant la plage horaire officielle.</p></div>
@@ -67,8 +69,8 @@
     <div class="intro-rubrique mb-4"><p class="etiquette-section">Calendrier</p><h2>Les dates à retenir</h2></div>
     {% if election %}{% with e=election.etapes %}
     <div class="table-responsive table-carte"><table class="table calendrier align-middle"><thead><tr><th>Étape</th><th>Période</th><th>État</th></tr></thead><tbody>
-      <tr><td>Campagne</td><td>{{ election.debut_campagne|date:"d/m/Y H:i" }} → {{ election.fin_campagne|date:"d/m/Y H:i" }}</td><td>{% if e.1.etat == 'fait' %}<span class="badge text-bg-secondary">Terminée</span>{% elif e.1.etat == 'actif' %}<span class="badge text-bg-primary">En cours</span>{% else %}<span class="badge text-bg-info">À venir</span>{% endif %}</td></tr>
-      <tr><td>Vote</td><td>{{ election.debut_vote|date:"d/m/Y H:i" }} → {{ election.fin_vote|date:"d/m/Y H:i" }}</td><td>{% if e.2.etat == 'fait' %}<span class="badge text-bg-secondary">Terminé</span>{% elif e.2.etat == 'actif' %}<span class="badge text-bg-success">Ouvert</span>{% else %}<span class="badge text-bg-info">À venir</span>{% endif %}</td></tr>
+      <tr><td>Campagne</td><td><span class="d-block">{{ election.debut_campagne|date:"d/m/Y H:i" }}</span><span class="d-block">→ {{ election.fin_campagne|date:"d/m/Y H:i" }}</span></td><td>{% if e.1.etat == 'fait' %}<span class="badge text-bg-secondary">Terminée</span>{% elif e.1.etat == 'actif' %}<span class="badge text-bg-primary">En cours</span>{% else %}<span class="badge text-bg-info">À venir</span>{% endif %}</td></tr>
+      <tr><td>Vote</td><td><span class="d-block">{{ election.debut_vote|date:"d/m/Y H:i" }}</span><span class="d-block">→ {{ election.fin_vote|date:"d/m/Y H:i" }}</span></td><td>{% if e.2.etat == 'fait' %}<span class="badge text-bg-secondary">Terminé</span>{% elif e.2.etat == 'actif' %}<span class="badge text-bg-success">Ouvert</span>{% else %}<span class="badge text-bg-info">À venir</span>{% endif %}</td></tr>
       <tr><td>Résultats</td><td>Publiés par l'administration après la clôture</td><td>{% if e.3.etat == 'fait' %}<span class="badge text-bg-secondary">Publiés</span>{% else %}<span class="badge text-bg-info">À venir</span>{% endif %}</td></tr>
     </tbody></table></div>{% endwith %}
     {% else %}
@@ -95,7 +97,7 @@
 <section class="bande-nuit rubrique text-center"><div class="container">
   <h2 class="mb-3">Prêt(e) à participer ?</h2>
   <p class="discret mx-auto mb-4">Activez votre compte dès maintenant pour être prêt(e) le jour du vote.</p>
-  <a class="btn btn-clair btn-lg me-2" href="{% url 'comptes:inscription' %}">Créer mon compte</a>
-  <a class="btn btn-contour-clair btn-lg" href="{% url 'comptes:connexion' %}">Se connecter</a>
+  <div class="boutons-duo justify-content-center"><a class="btn btn-clair btn-lg" href="{% url 'comptes:inscription' %}">Créer mon compte</a>
+  <a class="btn btn-contour-clair btn-lg" href="{% url 'comptes:connexion' %}">Se connecter</a></div>
 </div></section>
 {% endblock %}

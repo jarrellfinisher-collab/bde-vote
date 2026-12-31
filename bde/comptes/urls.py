@@ -2,6 +2,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
 from . import views
+from .forms import NouveauMdpForm
 
 app_name = "comptes"
 
@@ -13,10 +14,10 @@ urlpatterns = [
     path("mot-de-passe/", views.ChangerMdpView.as_view(), name="changer_mdp"),
     path("inscription/", views.InscriptionView.as_view(), name="inscription"),
     path("activation/", views.ActivationView.as_view(), name="activation"),
-    path("activation/envoyee/", auth_views.PasswordResetDoneView.as_view(
-        template_name="comptes/activation_envoyee.html"), name="activation_envoyee"),
+    path("activation/envoyee/", views.ActivationEnvoyeeView.as_view(), name="activation_envoyee"),
     path("activation/<uidb64>/<token>/", auth_views.PasswordResetConfirmView.as_view(
         template_name="comptes/activation_confirmer.html",
+        form_class=NouveauMdpForm,
         success_url=reverse_lazy("comptes:activation_terminee"),
     ), name="activation_confirmer"),
     path("activation/terminee/", auth_views.PasswordResetCompleteView.as_view(

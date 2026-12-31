@@ -4,10 +4,10 @@
 <p class="text-secondary mb-0">Actions sensibles consignées (lecture seule). Les votes n'y figurent jamais : le secret du scrutin est préservé.</p></div>
 <form method="get" class="row g-2 mb-3"><div class="col-sm-6 col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Action, matricule, détail" maxlength="60"></div>
 <div class="col-auto"><button class="btn btn-outline-primary">Rechercher</button></div></form>
-<div class="table-responsive table-carte"><table class="table table-sm align-middle mb-0">
+<div class="table-responsive table-carte"><table class="table table-empile table-sm align-middle mb-0">
 <thead><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Élection</th><th>Détail</th><th>IP</th></tr></thead><tbody>
-{% for e in page %}<tr><td class="text-nowrap small">{{ e.date|date:"d/m/Y H:i:s" }}</td><td>{{ e.matricule_acteur|default:"système" }}</td><td>{{ e.action }}</td>
-<td>{{ e.election.titre|default:"—" }}</td><td class="small">{{ e.detail }}</td><td class="small text-secondary">{{ e.ip|default:"" }}</td></tr>
+{% for e in page %}<tr><td class="text-nowrap small" data-label="Date">{{ e.date|date:"d/m/Y H:i:s" }}</td><td data-label="Acteur">{{ e.matricule_acteur|default:"système" }}</td><td data-label="Action">{{ e.action }}</td>
+<td data-label="Élection">{{ e.election.titre|default:"—" }}</td><td class="small" data-label="Détail">{{ e.detail }}</td><td class="small text-secondary" data-label="IP">{{ e.ip|default:"" }}</td></tr>
 {% empty %}<tr><td colspan="6" class="text-center text-secondary py-4">Aucune entrée.</td></tr>{% endfor %}
 </tbody></table></div>
 {% if page.has_other_pages %}<nav class="mt-3"><ul class="pagination">

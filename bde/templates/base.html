@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142D4E">
+  {% if BDE_DEMO %}<meta name="robots" content="noindex, nofollow, noarchive">{% endif %}
   <title>{% block titre %}BDE-Vote{% endblock %} · BDE-Vote</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="manifest" href="{% url 'pwa_manifest' %}">
@@ -23,6 +24,7 @@
 <header class="entete navbar navbar-expand-lg navbar-dark no-print">
   <div class="container">
     <a class="navbar-brand" href="{% url 'accueil' %}"><img src="{% static 'img/logo-blanc.svg' %}" alt="">BDE-Vote</a>
+    {% if LOGO_DIT %}<a class="logo-dit" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{{ LOGO_DIT }}" alt="Dakar Institute of Technology"></a>{% endif %}
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
             aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
@@ -49,8 +51,10 @@
 </header>
 <div id="maj-disponible" class="bandeau-maj no-print" role="status" hidden>
   <span>Une nouvelle version de BDE-Vote est disponible.</span><button type="button" class="btn btn-sm btn-clair" data-mise-a-jour>Mettre à jour</button></div>
-{% if BDE_DEMO %}<div class="bandeau-demo no-print"><div class="container"><strong>Site de démonstration.</strong>
-  Comptes publics : <strong>ADMIN01</strong>, <strong>DIR01</strong>, <strong>ETU001</strong> (mot de passe <strong>Demo-Passw0rd!</strong>). Ne pas utiliser pour une vraie élection.</div></div>{% endif %}
+{% if BDE_DEMO %}<div class="bandeau-demo no-print"><div class="container"><details>
+  <summary><strong>Site de démonstration</strong> · à ne pas utiliser pour une vraie élection · <span class="bandeau-demo-lien">voir les comptes de test</span></summary>
+  <p class="mb-0 pt-1">Comptes publics, mot de passe <strong>Demo-Passw0rd!</strong> : <strong>ADMIN01</strong> (administrateur), <strong>DIR01</strong> (directeur de campagne), <strong>ETU001</strong> (étudiant).
+  Pour essayer « Créer mon compte » : <strong>NEW01</strong> avec l'e-mail <strong>new01@example.sn</strong>.</p></details></div></div>{% endif %}
 {% if bandeau_election %}<div class="bandeau-election no-print"><div class="container">
   <span>Scrutin : <strong>{{ bandeau_election.titre }}</strong></span><span>{{ bandeau_election.etape_libelle }}</span>
   {% if bandeau_election.echeance %}<span>{{ bandeau_election.echeance.libelle }} <span class="compte-mini" data-countdown="{{ bandeau_election.echeance.cible|date:'c' }}">{{ bandeau_election.echeance.cible|date:"d/m/Y H:i" }}</span></span>{% endif %}
@@ -62,7 +66,8 @@
   {% block page %}<div class="container py-4 py-lg-5">{% block contenu %}{% endblock %}</div>{% endblock %}
 </main>
 <footer class="pied-nuit pt-5 no-print"><div class="container"><div class="row g-4">
-  <div class="col-md-5"><p class="h4 text-white mb-2">BDE-Vote</p><p class="mb-0">L'élection du Bureau des Étudiants, en ligne : une personne, une voix, un vote secret.</p></div>
+  <div class="col-md-5"><p class="h4 text-white mb-2">BDE-Vote</p><p class="mb-3">L'élection du Bureau des Étudiants, en ligne : une personne, une voix, un vote secret.</p>
+    {% if LOGO_DIT %}<a class="logo-dit logo-dit-pied" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{{ LOGO_DIT }}" alt="Dakar Institute of Technology"></a>{% else %}<p class="mb-0 small">{{ BDE_ETABLISSEMENT }}</p>{% endif %}</div>
   <div class="col-6 col-md-3"><h2>Accès rapide</h2><ul><li><a href="{% url 'accueil' %}">Accueil</a></li><li><a href="{% url 'comptes:connexion' %}">Connexion</a></li><li><a href="{% url 'comptes:inscription' %}">Créer mon compte</a></li><li><a href="{% url 'aide' %}">Aide</a></li></ul></div>
   <div class="col-6 col-md-4"><h2>Garanties</h2><ul><li>Vote secret, sans lien avec l'identité</li><li>Aucun résultat avant la clôture</li><li>Accès contrôlé par rôle</li></ul></div>
   <div class="col-12" id="zone-installation" hidden><button type="button" id="installer-app" class="btn btn-sm btn-contour-clair" hidden>Installer l'application</button>

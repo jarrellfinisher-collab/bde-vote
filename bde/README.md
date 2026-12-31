@@ -27,7 +27,7 @@ python manage.py demo_data --ouvert --reinitialiser  # seulement les données, s
 ```
 Comptes de démonstration : `ADMIN01`, `DIR01`-`DIR03`, `ETU001`-`ETU040`, mot de passe `Demo-Passw0rd!`. Les votes simulés passent par le service de vote réel (mêmes règles, aucun lien électeur/bulletin, aucune trace au journal).
 Durcissement : double authentification administrateur (TOTP), journaux sans trace des votes, rôles PostgreSQL à privilèges réduits, sauvegardes chiffrées (`scripts/`), `REDIS_URL`, `DJANGO_TRUSTED_PROXIES` — voir `docs/EXPLOITATION.md`. Guide PostgreSQL sous Windows : `docs/POSTGRESQL_WINDOWS.md`.
-Mise en ligne gratuite (démo) : `docs/DEPLOIEMENT_RENDER_NEON.md` (`render.yaml`, `build.sh`, variable `DATABASE_URL`, mode `BDE_DEMO`). PWA installable : `docs/PWA.md`. Tests en navigateur réel (responsive, PWA) : `tests_navigateur/LISEZMOI.md`.
+Logo du DIT (en-tête, pied de page, application mobile) : `docs/LOGO_DIT.md`. Comptes, création de compte et scénario de démonstration : `docs/SCENARIO_DEMONSTRATION.md`. Mise en ligne gratuite (démo) : `docs/DEPLOIEMENT_RENDER_NEON.md` (`render.yaml`, `build.sh`, variable `DATABASE_URL`, mode `BDE_DEMO`). PWA installable : `docs/PWA.md`. Tests en navigateur réel (responsive, PWA) : `tests_navigateur/LISEZMOI.md`.
 Documentation : `docs/CONCEPTION.md` (modèle, états, exigences, secret du vote), `docs/AUDIT.md` (revue de sécurité), `docs/CHARTE_GRAPHIQUE.md`.
 
 ## Interface et accès

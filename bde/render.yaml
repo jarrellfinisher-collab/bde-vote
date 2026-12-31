@@ -30,4 +30,4 @@ services:
       - key: BDE_NOM
         value: Bureau des Étudiants
       - key: BDE_ETABLISSEMENT
-        value: Votre établissement
+        value: Dakar Institute of Technology

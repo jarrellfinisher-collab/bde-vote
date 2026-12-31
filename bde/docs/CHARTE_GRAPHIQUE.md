@@ -82,7 +82,13 @@ Contrastes calculés (WCAG) : texte/fond 12,4:1 · texte discret/fond 5,4:1 · b
 lien bleu/fond 7,3:1 · blanc/vert 5,3:1 · blanc/rouge 6,5:1 (tous ≥ 4,5:1).
 
 ## Responsive (vérifié en navigateur réel)
-19 pages × 11 largeurs (320 à 1920 px) × 4 profils : aucun débordement horizontal, aucun texte inférieur à 11,5 px, aucune erreur console (`tests_navigateur/`). Sur téléphone, les tableaux des pages d'usage courant (espace étudiant, élections, résultats, listes) s'empilent en blocs libellé / valeur : aucun défilement horizontal. Les chiffres clés passent en grille 2×2.
+19 pages × 11 largeurs (320 à 1920 px) × 4 profils : aucun débordement horizontal, aucun texte inférieur à 11,5 px, aucune erreur console (`tests_navigateur/`).
+Sur téléphone, la mise en page est pensée pour **limiter le défilement vertical** sans retirer d'information :
+- les tableaux deviennent des **fiches en grille** (titre, puis 2 à 3 champs côte à côte, puis actions) au lieu d'un champ par ligne ;
+- le parcours « en quatre étapes » et les garanties de l'accueil se **font glisser** horizontalement (cartes à demi visibles, indication « Faites glisser ») ;
+- les boutons principaux sont **côte à côte** ; les fiches clé/valeur gardent libellé et valeur sur la même ligne ;
+- rythme resserré (bandeaux, marges, pied de page), chiffres clés en 2×2.
+Hauteur de l'accueil à 390 px : 4 719 → 3 448 px ; page d'une élection (administrateur) : 4 419 → 2 869 px.
 
 ## Écarts et limites connus
 - Le rendu a été relu à partir de captures d'écran fournies par l'utilisateur (accueil, espace étudiant, vote, administration, version mobile) ; les autres pages (résultats, fiche de liste, journal, procès-verbal) n'ont pas été relues visuellement.

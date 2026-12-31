@@ -75,7 +75,8 @@ class Command(BaseCommand):
         total = inscrits.count()
         deja = inscrits.filter(a_vote=True).count()
         a_faire = max(0, round(total * o["taux"] / 100) - deja)
-        candidats = list(inscrits.filter(a_vote=False).select_related("electeur"))
+        # les comptes non activés (NEW01-03) restent disponibles pour montrer « Créer mon compte » puis le vote
+        candidats = [i for i in inscrits.filter(a_vote=False).select_related("electeur") if i.electeur.has_usable_password()]
         rng.shuffle(candidats)
         reussis = refuses = 0
         for inscription in candidats[:a_faire]:
