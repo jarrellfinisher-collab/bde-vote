@@ -1,7 +1,7 @@
 /* ==========================================================================
    BDE-Vote — Design system (charte « Moderne universitaire »)
-   Titres : Space Grotesk · Texte : Manrope (polices auto-hébergées, licence OFL)
-   Bleu institutionnel #174EA6 · Bleu nuit #142D4E · Fond #F4F6FA
+   Titres : Sora · Texte : DM Sans (polices auto-hébergées, licence OFL)
+   Bleu-vert profond #102E35 · Turquoise #237C78 · Ivoire #F5F6F2
    Principes : aucun dégradé, aucune ombre marquée, rayon unique de 3 px,
    hiérarchie par la typographie et les filets, tableaux pour les données.
    Fichier unique : toutes les pages en dépendent (Bootstrap 5 reste la base).
@@ -9,50 +9,51 @@
 
 /* ---------- 1. Polices ---------- */
 @font-face {
-  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-family: "Sora"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/sora-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
-  src: url("../fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  font-family: "Sora"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/sora-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
-  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
-  src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  font-family: "DM Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/dm-sans-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* ---------- 2. Variables (palette, typographie, espacements) ---------- */
 :root {
   /* Palette */
-  --bde-bleu: #174EA6;
-  --bde-bleu-fonce: #103B80;
-  --bde-nuit: #142D4E;
-  --bde-fond: #F4F6FA;
+  --bde-bleu: #237C78;
+  --bde-bleu-fonce: #185C59;
+  --bde-nuit: #102E35;
+  --bde-fond: #F5F6F2;
+  --bde-accent: #F2A65A;
   --bde-surface: #FFFFFF;
-  --bde-texte: #172033;
+  --bde-texte: #102E35;
   --bde-discret: #586A82;      /* texte secondaire : dérivé foncé du #64748B officiel (4,40:1 sur le fond = insuffisant en AA) -> 5,1:1 */
   --bde-discret-officiel: #64748B; /* valeur officielle : réservée aux grands textes et éléments décoratifs */
   --bde-trait: #DFE5ED;
   --bde-trait-fort: #AEBACD;
-  --bde-teinte: #EAF1FC;   /* bleu clair officiel */
-  --bde-lumineux: #2F6FEB;  /* bleu lumineux officiel : accents, focus, survols, grands chiffres (jamais en petit texte sur fond clair/nuit) */
-  --bde-lumineux-clair: #8FB3F5; /* dérivé pour texte accent sur fond bleu nuit (6,6:1) */
+  --bde-teinte: #E2EFEB;
+  --bde-lumineux: #237C78;
+  --bde-lumineux-clair: #9AD5C9;
   /* États (sémantiques) */
   --bde-ok: #1E7B4B;      --bde-ok-fond: #E6F3EC;      --bde-ok-texte: #124D30;
   --bde-erreur: #B3261E;  --bde-erreur-fond: #FBE9E7;  --bde-erreur-texte: #7A1712;
   --bde-alerte: #8A5A00;  --bde-alerte-fond: #FFF1CC;  --bde-alerte-texte: #5A3B00;
   /* Typographie */
-  --police-titre: "Space Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --police-chiffres: "Manrope", "Segoe UI", system-ui, Arial, sans-serif; /* données numériques : chiffres sans ambiguïté */
-  --police-texte: "Manrope", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --police-titre: "Sora", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --police-chiffres: "DM Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  --police-texte: "DM Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   /* Rayon unique, espacements sur une base de 0,25 rem */
   --bde-rayon: 3px;
   --e1: .25rem; --e2: .5rem; --e3: 1rem; --e4: 1.5rem; --e5: 2.5rem; --e6: 4rem;
@@ -61,17 +62,17 @@
   --bs-body-font-family: var(--police-texte);
   --bs-body-color: var(--bde-texte);
   --bs-body-bg: var(--bde-fond);
-  --bs-body-bg-rgb: 244, 246, 250;
+  --bs-body-bg-rgb: 245, 246, 242;
   --bs-secondary-color: var(--bde-discret);
   --bs-heading-color: var(--bde-nuit);
-  --bs-tertiary-bg: #EAEFF7;
+  --bs-tertiary-bg: #E7EFEB;
   --bs-border-color: var(--bde-trait);
-  --bs-primary: #174EA6;
-  --bs-primary-rgb: 23, 78, 166;
-  --bs-link-color: #174EA6;
-  --bs-link-color-rgb: 23, 78, 166;
-  --bs-link-hover-color: #103B80;
-  --bs-link-hover-color-rgb: 16, 59, 128;
+  --bs-primary: #237C78;
+  --bs-primary-rgb: 35, 124, 120;
+  --bs-link-color: #237C78;
+  --bs-link-color-rgb: 35, 124, 120;
+  --bs-link-hover-color: #185C59;
+  --bs-link-hover-color-rgb: 24, 92, 89;
   --bs-border-radius: 3px; --bs-border-radius-sm: 2px; --bs-border-radius-lg: 3px; --bs-border-radius-xl: 3px;
 }
 
@@ -119,7 +120,7 @@ a { text-underline-offset: .18em; }
 .panneau { background: var(--bde-surface); border: 1px solid var(--bde-trait); border-radius: var(--bde-rayon); padding: var(--e4); }
 .pied { border-top: 1px solid var(--bde-trait-fort); color: var(--bde-discret); font-size: .875rem; }
 .pied-nuit { background: var(--bde-nuit); color: rgba(255, 255, 255, .82); font-size: .9rem; }
-.pied-nuit h2 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #BFD2F2; margin-bottom: var(--e3); }
+.pied-nuit h2 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bde-lumineux-clair); margin-bottom: var(--e3); }
 .pied-nuit a { color: #fff; }
 .pied-nuit ul { list-style: none; padding: 0; margin: 0; }
 .pied-nuit li { margin-bottom: .4rem; }
@@ -131,7 +132,7 @@ a { text-underline-offset: .18em; }
 .btn-primary { --bs-btn-color: #fff; --bs-btn-bg: var(--bde-bleu); --bs-btn-border-color: var(--bde-bleu);
   --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--bde-lumineux); --bs-btn-hover-border-color: var(--bde-lumineux);
   --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bde-nuit); --bs-btn-active-border-color: var(--bde-nuit);
-  --bs-btn-disabled-bg: var(--bde-bleu); --bs-btn-disabled-border-color: var(--bde-bleu); --bs-btn-focus-shadow-rgb: 23, 78, 166; }
+  --bs-btn-disabled-bg: var(--bde-bleu); --bs-btn-disabled-border-color: var(--bde-bleu); --bs-btn-focus-shadow-rgb: 35, 124, 120; }
 .btn-outline-primary { --bs-btn-color: var(--bde-bleu); --bs-btn-border-color: var(--bde-bleu);
   --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--bde-bleu); --bs-btn-hover-border-color: var(--bde-bleu);
   --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bde-nuit); --bs-btn-active-border-color: var(--bde-nuit); }
@@ -287,7 +288,7 @@ summary { cursor: pointer; font-weight: 700; }
 .section-teinte { background: var(--bde-teinte); }
 .section-bleu { background: var(--bde-bleu); color: #fff; }
 .section-bleu h2, .section-bleu h3 { color: #fff; }
-.section-bleu .etiquette-section { color: #CFE0FA; }
+.section-bleu .etiquette-section { color: #E2EFEB; }
 .section-bleu p { color: rgba(255, 255, 255, .92); max-width: 60ch; }
 .section-blanche { background: var(--bde-surface); }
 .rubrique { padding: var(--e6) 0; }
@@ -316,14 +317,14 @@ summary { cursor: pointer; font-weight: 700; }
 .bande-action p { margin: 0; color: rgba(255, 255, 255, .92); }
 .bande-action .compte { color: #fff; font-size: 1.25rem; }
 .bande-resultat { background: var(--bde-nuit); color: #fff; padding: var(--e4) var(--e5); border-radius: var(--bde-rayon); margin-bottom: var(--e5); }
-.bande-resultat .etiquette-section { color: #BFD2F2; }
+.bande-resultat .etiquette-section { color: var(--bde-lumineux-clair); }
 .bande-resultat .nom { font-family: var(--police-titre); font-weight: 700; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.1; }
 
 /* Authentification : écran partagé plein cadre (aplat bleu nuit à gauche) */
 .auth-split { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 9rem); margin-top: -1px; }
 @media (min-width: 992px) { .auth-split { grid-template-columns: 5fr 7fr; } }
 .auth-gauche { background: var(--bde-nuit); color: #fff; padding: var(--e6) var(--e5); display: flex; flex-direction: column; justify-content: center; }
-.auth-gauche .etiquette-section { color: #BFD2F2; }
+.auth-gauche .etiquette-section { color: var(--bde-lumineux-clair); }
 .auth-gauche h2 { color: #fff; font-size: clamp(1.9rem, 1.2rem + 1.8vw, 2.6rem); max-width: 14ch; margin-bottom: var(--e3); }
 .auth-gauche p { color: rgba(255, 255, 255, .85); }
 .auth-gauche ul { list-style: none; padding: 0; margin: var(--e4) 0 0; }
@@ -431,11 +432,15 @@ summary { cursor: pointer; font-weight: 700; }
 .bandeau-demo summary::-webkit-details-marker { display: none; }
 .bandeau-demo-lien { text-decoration: underline; font-weight: 700; }
 
-/* ---------- 19. Logo institutionnel (DIT) : tuile blanche, proportions d'origine, zone de protection ---------- */
-.logo-dit { display: inline-flex; align-items: center; background: #fff; border-radius: var(--bde-rayon); padding: .3rem .55rem; margin-left: .75rem; line-height: 0; }
-.logo-dit img { height: 34px; width: auto; max-width: 140px; object-fit: contain; display: block; }
-.logo-dit-pied { margin-left: 0; padding: .5rem .75rem; }
-.logo-dit-pied img { height: 44px; max-width: 200px; }
+/* Logo institutionnel clair sur les fonds bleu nuit. */
+.logo-dit { display: inline-flex; align-items: center; line-height: 0; }
+.logo-dit img { width: auto; object-fit: contain; display: block; }
+.logo-dit-entete img { height: 38px; max-width: 118px; }
+.logo-dit-pied img { height: 48px; max-width: 170px; }
 .entete .navbar-brand { margin-right: 0; }
-.entete .logo-dit { margin-right: auto; }   /* le logo reste contre la marque, le bouton du menu part à droite */
-@media (max-width: 575.98px) { .logo-dit { margin-left: .5rem; padding: .2rem .4rem; } .logo-dit img { height: 26px; max-width: 96px; } }
+.entete .logo-dit-entete { margin: 0 .65rem 0 .9rem; padding-left: .9rem; border-left: 1px solid rgba(255,255,255,.32); }
+.entete .nav-link:hover, .entete .nav-link.actif { border-bottom-color: var(--bde-accent); }
+@media (max-width: 575.98px) {
+  .entete .logo-dit-entete { margin: 0 .4rem 0 .55rem; padding-left: .55rem; }
+  .logo-dit-entete img { height: 29px; max-width: 82px; }
+}

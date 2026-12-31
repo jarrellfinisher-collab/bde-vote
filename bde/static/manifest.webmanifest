@@ -4,7 +4,7 @@
   "description": "Élection du Bureau des Étudiants",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f6fa",
-  "theme_color": "#0b2545",
+  "background_color": "#f5f6f2",
+  "theme_color": "#102e35",
   "icons": [{"src": "/static/img/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
 }

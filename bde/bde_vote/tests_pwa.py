@@ -17,7 +17,7 @@ class PwaTests(BaseCas):
         self.assertIn("manifest+json", r["Content-Type"])
         m = json.loads(r.content)
         self.assertEqual((m["display"], m["start_url"], m["scope"], m["lang"]), ("standalone", "/", "/", "fr"))
-        self.assertEqual((m["theme_color"], m["background_color"]), ("#142D4E", "#F4F6FA"))
+        self.assertEqual((m["theme_color"], m["background_color"]), ("#102E35", "#F5F6F2"))
         tailles = {(i["sizes"], i["purpose"]) for i in m["icons"]}
         self.assertTrue({("192x192", "any"), ("512x512", "any"), ("512x512", "maskable")} <= tailles)
 

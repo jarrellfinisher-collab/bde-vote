@@ -76,6 +76,7 @@ class Command(BaseCommand):
         if Election.objects.filter(titre=TITRE).exists():
             if options["si_absente"]:
                 # Complète les anciennes démonstrations avec les comptes à activer.
+                ajoutes = 0
                 if settings.BDE_DEMO:
                     election = Election.objects.filter(titre=TITRE).first()
                     with transaction.atomic():
@@ -90,7 +91,9 @@ class Command(BaseCommand):
                                 matricule, None, nom="Diop", prenom=f"Démo {i}",
                                 email=email, filiere=FILIERES[i - 1])
                             InscriptionElectorale.objects.create(election=election, electeur=utilisateur)
-                self.stdout.write("Démonstration déjà présente : mise à jour des comptes à activer si nécessaire.")
+                            ajoutes += 1
+                self.stdout.write("Démonstration déjà présente : comptes à activer ajoutés." if ajoutes
+                                  else "Démonstration déjà présente : rien à faire.")
                 return
             raise CommandError("La démonstration existe déjà (relancez avec --reinitialiser pour la refaire).")
         rng = random.Random(2026)

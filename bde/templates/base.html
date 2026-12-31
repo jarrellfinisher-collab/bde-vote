@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#142D4E">
+  <meta name="theme-color" content="#102E35">
   {% if BDE_DEMO %}<meta name="robots" content="noindex, nofollow, noarchive">{% endif %}
   <title>{% block titre %}BDE-Vote{% endblock %} · BDE-Vote</title>
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
@@ -14,8 +14,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BDE-Vote">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="preload" href="{% static 'fonts/manrope-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/space-grotesk-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/dm-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/sora-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/bde.css' %}">
 </head>
@@ -24,7 +24,7 @@
 <header class="entete navbar navbar-expand-lg navbar-dark no-print">
   <div class="container">
     <a class="navbar-brand" href="{% url 'accueil' %}"><img src="{% static 'img/logo-blanc.svg' %}" alt="">BDE-Vote</a>
-    {% if LOGO_DIT %}<a class="logo-dit" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{{ LOGO_DIT }}" alt="Dakar Institute of Technology"></a>{% endif %}
+    {% if LOGO_DIT %}<a class="logo-dit logo-dit-entete" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{% static 'img/dit/logo-dit-clair.png' %}" alt="Dakar Institute of Technology"></a>{% endif %}
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
             aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
@@ -67,7 +67,7 @@
 </main>
 <footer class="pied-nuit pt-5 no-print"><div class="container"><div class="row g-4">
   <div class="col-md-5"><p class="h4 text-white mb-2">BDE-Vote</p><p class="mb-3">L'élection du Bureau des Étudiants, en ligne : une personne, une voix, un vote secret.</p>
-    {% if LOGO_DIT %}<a class="logo-dit logo-dit-pied" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{{ LOGO_DIT }}" alt="Dakar Institute of Technology"></a>{% else %}<p class="mb-0 small">{{ BDE_ETABLISSEMENT }}</p>{% endif %}</div>
+    {% if LOGO_DIT %}<a class="logo-dit logo-dit-pied" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{% static 'img/dit/logo-dit-clair.png' %}" alt="Dakar Institute of Technology"></a>{% else %}<p class="mb-0 small">{{ BDE_ETABLISSEMENT }}</p>{% endif %}</div>
   <div class="col-6 col-md-3"><h2>Accès rapide</h2><ul><li><a href="{% url 'accueil' %}">Accueil</a></li><li><a href="{% url 'comptes:connexion' %}">Connexion</a></li><li><a href="{% url 'comptes:inscription' %}">Créer mon compte</a></li><li><a href="{% url 'aide' %}">Aide</a></li></ul></div>
   <div class="col-6 col-md-4"><h2>Garanties</h2><ul><li>Vote secret, sans lien avec l'identité</li><li>Aucun résultat avant la clôture</li><li>Accès contrôlé par rôle</li></ul></div>
   <div class="col-12" id="zone-installation" hidden><button type="button" id="installer-app" class="btn btn-sm btn-contour-clair" hidden>Installer l'application</button>

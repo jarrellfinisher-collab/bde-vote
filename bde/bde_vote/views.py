@@ -46,15 +46,19 @@ def accueil(request):
 # Fichiers statiques PUBLICS pré-chargés par le service worker (aucune page, aucune donnée personnelle).
 PRECACHE_STATIQUE = [
     "css/bootstrap.min.css", "css/bde.css", "js/bootstrap.bundle.min.js", "js/app.js",
-    "fonts/manrope-latin-wght-normal.woff2", "fonts/manrope-latin-ext-wght-normal.woff2",
-    "fonts/space-grotesk-latin-wght-normal.woff2", "fonts/space-grotesk-latin-ext-wght-normal.woff2",
+    "fonts/dm-sans-latin.woff2", "fonts/dm-sans-latin-ext.woff2",
+    "fonts/sora-latin.woff2", "fonts/sora-latin-ext.woff2",
     "img/logo.svg", "img/logo-blanc.svg", "img/icons/icon-192.png",
 ]
 
 
 def _fichiers_precache():
     from .context import logo_dit
-    return PRECACHE_STATIQUE + ([logo_dit()] if logo_dit() else [])
+    logo = logo_dit()
+    logos = [logo] if logo else []
+    if logo and finders.find("img/dit/logo-dit-clair.png"):
+        logos.append("img/dit/logo-dit-clair.png")
+    return PRECACHE_STATIQUE + logos
 
 
 def _version_pwa():
@@ -77,7 +81,7 @@ def manifeste(request):
         "id": "/", "name": "BDE-Vote", "short_name": "BDE-Vote", "lang": "fr", "dir": "ltr",
         "description": "Élection du Bureau des Étudiants : consultez les listes, votez en secret.",
         "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
-        "background_color": "#F4F6FA", "theme_color": "#142D4E", "categories": ["education", "utilities"],
+        "background_color": "#F5F6F2", "theme_color": "#102E35", "categories": ["education", "utilities"],
         "icons": icones,
     }
     return HttpResponse(json.dumps(donnees, ensure_ascii=False), content_type="application/manifest+json; charset=utf-8")

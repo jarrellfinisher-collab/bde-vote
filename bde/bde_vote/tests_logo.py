@@ -1,36 +1,28 @@
-"""Logo institutionnel : affiché seulement s'il a été déposé ; jamais d'erreur s'il est absent."""
-from pathlib import Path
+"""Affichage du logo institutionnel et prise en charge hors connexion."""
+from unittest.mock import patch
 
-from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
-from PIL import Image
+
+from .context import logo_dit
 
 
 class LogoDitTests(TestCase):
-    dossier = Path(settings.BASE_DIR) / "static" / "img" / "dit"
-    fichier = dossier / "logo-dit.png"
-
-    def tearDown(self):
-        self.fichier.unlink(missing_ok=True)
-
-    def test_sans_logo_le_site_fonctionne_et_n_affiche_pas_de_balise_vide(self):
-        self.fichier.unlink(missing_ok=True)
+    @patch("bde_vote.context.logo_dit", return_value=None)
+    def test_sans_logo(self, _logo):
         r = self.client.get(reverse("accueil"))
         self.assertEqual(r.status_code, 200)
         self.assertNotContains(r, 'class="logo-dit')
-        self.assertContains(r, "Dakar Institute of Technology")        # le nom de l'établissement reste affiché en texte
-
-    def test_avec_logo_il_apparait_en_entete_et_au_pied_de_page(self):
-        self.dossier.mkdir(parents=True, exist_ok=True)
-        Image.new("RGBA", (600, 240), (35, 124, 120, 255)).save(self.fichier)   # image de test, PAS le vrai logo
-        r = self.client.get(reverse("accueil"))
-        self.assertContains(r, "img/dit/logo-dit.png", count=2)           # en-tête + pied de page
-        self.assertContains(r, 'alt="Dakar Institute of Technology"', count=2)
-
-    def test_service_worker_precache_le_logo_seulement_s_il_existe(self):
-        self.fichier.unlink(missing_ok=True)
+        self.assertContains(r, "Dakar Institute of Technology")
         self.assertNotIn("logo-dit", self.client.get(reverse("pwa_sw")).content.decode())
-        self.dossier.mkdir(parents=True, exist_ok=True)
-        Image.new("RGBA", (300, 120), (0, 0, 0, 255)).save(self.fichier)
-        self.assertIn("img/dit/logo-dit.png", self.client.get(reverse("pwa_sw")).content.decode())
+
+    @patch("bde_vote.context.logo_dit", return_value="img/dit/logo-dit.png")
+    def test_logo_clair_en_entete_et_en_pied_de_page(self, _logo):
+        r = self.client.get(reverse("accueil"))
+        self.assertContains(r, "img/dit/logo-dit-clair.png", count=2)
+        self.assertContains(r, 'alt="Dakar Institute of Technology"', count=2)
+        self.assertIn("img/dit/logo-dit-clair.png", self.client.get(reverse("pwa_sw")).content.decode())
+
+    @patch("bde_vote.context.finders.find", return_value=None)
+    def test_detection_sans_fichier(self, _find):
+        self.assertIsNone(logo_dit())
