@@ -535,3 +535,39 @@ summary { cursor: pointer; font-weight: 700; }
   .menu-libelle { display: none; }
   .pied-nuit .col-6 { width: 100%; }
 }
+
+/* En-tête aux tons plus doux, avec des actions visuellement secondaires. */
+.entete { background: #26383B; border-bottom-color: rgba(255,255,255,.12); }
+.entete .navbar-brand { font-size: 1.125rem; font-weight: 650; gap: .5rem; }
+.entete .navbar-brand img { width: 25px; height: 25px; opacity: .94; }
+.entete .logo-dit-entete { margin: 0 1.2rem 0 .85rem; padding-left: .85rem; border-left-color: rgba(255,255,255,.19); }
+.entete .logo-dit-entete img { height: 32px; max-width: 104px; }
+.entete .nav-link { font-size: .94rem; font-weight: 500; color: #d3dddb; padding-inline: .7rem; }
+.entete .nav-link:hover, .entete .nav-link.actif { color: #fff; border-bottom-color: #94bcb4; }
+.entete .identite { display: flex; flex-direction: column; line-height: 1.25; color: #b8c7c4; font-size: .78rem; }
+.entete .identite strong { color: #e6eeec; font-size: .875rem; font-weight: 600; }
+.entete .actions-navigation .btn { font-size: .875rem; font-weight: 600; padding: .45rem .8rem;
+  --bs-btn-color: #e6eeec; --bs-btn-border-color: #657572; --bs-btn-hover-bg: #384b4e;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: #a6b8b4; }
+.entete .actions-navigation .btn-clair { background: #e5eeeb; border-color: #e5eeeb; color: #26383b; }
+.entete .actions-navigation .btn-clair:hover { background: #fff; border-color: #fff; }
+@media (max-width: 1199.98px) {
+  .entete .navbar-toggler { display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+    min-width: 44px; min-height: 44px; padding: .35rem .55rem; border-color: rgba(255,255,255,.35); }
+  .entete .menu-libelle { display: inline; }
+  .entete .navbar-collapse { padding: .5rem 0 .75rem; }
+  .entete .nav-link { min-height: 44px; display: flex; align-items: center; padding: .55rem .75rem;
+    border-bottom: 1px solid rgba(255,255,255,.12); }
+  .entete .actions-navigation .identite { flex-basis: 100%; }
+  .entete .actions-navigation .btn { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 575.98px) {
+  .entete .logo-dit-entete { margin: 0 .4rem 0 .55rem; padding-left: .55rem; }
+  .entete .logo-dit-entete img { height: 28px; max-width: 82px; }
+}
+@media (max-width: 359.98px) {
+  .entete .navbar-brand { font-size: 1rem; gap: .35rem; }
+  .entete .navbar-brand img { width: 24px; height: 24px; }
+  .entete .logo-dit-entete img { height: 25px; max-width: 70px; }
+  .entete .menu-libelle { display: none; }
+}

@@ -21,7 +21,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 <a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#contenu">Aller au contenu</a>
-<header class="entete navbar navbar-expand-lg navbar-dark no-print">
+<header class="entete navbar navbar-expand-xl navbar-dark no-print">
   <div class="container">
     <a class="navbar-brand" href="{% url 'accueil' %}"><img src="{% static 'img/logo-blanc.svg' %}" alt="">BDE-Vote</a>
     {% if LOGO_DIT %}<a class="logo-dit logo-dit-entete" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{% static 'img/dit/logo-dit-clair.png' %}" alt="Dakar Institute of Technology"></a>{% endif %}
@@ -29,19 +29,20 @@
             aria-controls="menu" aria-expanded="false" aria-label="Menu principal"><span class="navbar-toggler-icon"></span><span class="menu-libelle">Menu</span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="{% url 'accueil' %}">Accueil</a></li>
-        {% if user.is_authenticated %}<li class="nav-item d-lg-none"><a class="nav-link" href="{% url 'accueil' %}">Mon espace</a></li>{% endif %}
+        {% url 'accueil' as accueil_url %}{% url 'aide' as aide_url %}
+        <li class="nav-item"><a class="nav-link{% if request.path == accueil_url %} actif{% endif %}" href="{{ accueil_url }}"{% if request.path == accueil_url %} aria-current="page"{% endif %}>Accueil</a></li>
+        {% if user.is_authenticated %}<li class="nav-item d-xl-none"><a class="nav-link" href="{{ accueil_url }}">Mon espace</a></li>{% endif %}
         {% if user.is_authenticated and user.est_admin %}
         <li class="nav-item"><a class="nav-link" href="{% url 'elections:liste' %}">Élections</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'elections:journal' %}">Journal</a></li>
         {% endif %}
-        <li class="nav-item"><a class="nav-link" href="{% url 'aide' %}">Aide</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.path == aide_url %} actif{% endif %}" href="{{ aide_url }}"{% if request.path == aide_url %} aria-current="page"{% endif %}>Aide</a></li>
       </ul>
-      <div class="actions-navigation d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+      <div class="actions-navigation d-flex flex-wrap align-items-center gap-2 py-2 py-xl-0">
         {% if user.is_authenticated %}
-        <span class="identite me-lg-2"><strong>{{ user.nom_complet }}</strong> · {{ user.get_role_display }}</span>
+        <span class="identite me-xl-2"><strong>{{ user.nom_complet }}</strong><span>{{ user.get_role_display }}</span></span>
         <a class="btn btn-sm btn-contour-clair" href="{% url 'comptes:changer_mdp' %}">Mot de passe</a>
-        <form method="post" action="{% url 'comptes:deconnexion' %}">{% csrf_token %}<button class="btn btn-sm btn-clair">Déconnexion</button></form>
+        <form method="post" action="{% url 'comptes:deconnexion' %}">{% csrf_token %}<button class="btn btn-sm btn-contour-clair action-deconnexion">Déconnexion</button></form>
         {% else %}
         <a class="btn btn-sm btn-contour-clair" href="{% url 'comptes:connexion' %}">Se connecter</a>
         <a class="btn btn-sm btn-clair" href="{% url 'comptes:inscription' %}">Créer mon compte</a>
