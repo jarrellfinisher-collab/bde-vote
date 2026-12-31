@@ -26,17 +26,18 @@
     <a class="navbar-brand" href="{% url 'accueil' %}"><img src="{% static 'img/logo-blanc.svg' %}" alt="">BDE-Vote</a>
     {% if LOGO_DIT %}<a class="logo-dit logo-dit-entete" href="https://dit.sn" target="_blank" rel="noopener" aria-label="Dakar Institute of Technology (nouvel onglet)"><img src="{% static 'img/dit/logo-dit-clair.png' %}" alt="Dakar Institute of Technology"></a>{% endif %}
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-            aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
+            aria-controls="menu" aria-expanded="false" aria-label="Menu principal"><span class="navbar-toggler-icon"></span><span class="menu-libelle">Menu</span></button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{% url 'accueil' %}">Accueil</a></li>
+        {% if user.is_authenticated %}<li class="nav-item d-lg-none"><a class="nav-link" href="{% url 'accueil' %}">Mon espace</a></li>{% endif %}
         {% if user.is_authenticated and user.est_admin %}
         <li class="nav-item"><a class="nav-link" href="{% url 'elections:liste' %}">Élections</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'elections:journal' %}">Journal</a></li>
         {% endif %}
         <li class="nav-item"><a class="nav-link" href="{% url 'aide' %}">Aide</a></li>
       </ul>
-      <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+      <div class="actions-navigation d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
         {% if user.is_authenticated %}
         <span class="identite me-lg-2"><strong>{{ user.nom_complet }}</strong> · {{ user.get_role_display }}</span>
         <a class="btn btn-sm btn-contour-clair" href="{% url 'comptes:changer_mdp' %}">Mot de passe</a>
@@ -72,6 +73,9 @@
   <div class="col-6 col-md-4"><h2>Garanties</h2><ul><li>Vote secret, sans lien avec l'identité</li><li>Aucun résultat avant la clôture</li><li>Accès contrôlé par rôle</li></ul></div>
   <div class="col-12" id="zone-installation" hidden><button type="button" id="installer-app" class="btn btn-sm btn-contour-clair" hidden>Installer l'application</button>
     <p id="aide-ios" class="mb-0" hidden>Pour installer BDE-Vote sur iPhone ou iPad : touchez <strong>Partager</strong>, puis <strong>Sur l'écran d'accueil</strong>.</p></div>
+  <div class="col-12 aide-installation-mobile"><details><summary>Ajouter BDE-Vote à l’écran d’accueil</summary>
+    <p class="mb-0 mt-2">Sur iPhone ou iPad, ouvrez Safari, touchez <strong>Partager</strong>, puis <strong>Sur l’écran d’accueil</strong>. Sur Android, ouvrez le menu de Chrome et choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong> si cette option est proposée.</p>
+  </details></div>
 </div></div><div class="zone-securite"></div></footer>
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'js/app.js' %}"></script>

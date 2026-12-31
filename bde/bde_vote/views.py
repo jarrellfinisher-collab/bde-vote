@@ -79,8 +79,8 @@ def manifeste(request):
     ]
     donnees = {
         "id": "/", "name": "BDE-Vote", "short_name": "BDE-Vote", "lang": "fr", "dir": "ltr",
-        "description": "Élection du Bureau des Étudiants : consultez les listes, votez en secret.",
-        "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
+        "description": "Plateforme de gestion des élections du Bureau des Étudiants du DIT.",
+        "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait",
         "background_color": "#F5F6F2", "theme_color": "#102E35", "categories": ["education", "utilities"],
         "icons": icones,
     }
