@@ -51,10 +51,11 @@ class ModeDemonstrationTests(TestCase):
         self.assertIn("simulé", lancer("simuler_vote", "--taux", "10"))
 
     @override_settings(DEBUG=False, BDE_DEMO=True)
-    def test_bandeau_demo_affiche_et_absent_sinon(self):
-        self.assertContains(self.client.get(reverse("accueil")), "Site de démonstration")
+    def test_comptes_demo_visibles_dans_aide_uniquement(self):
+        self.assertNotContains(self.client.get(reverse("accueil")), "Site de démonstration")
+        self.assertContains(self.client.get(reverse("aide")), "Comptes de démonstration")
         with override_settings(BDE_DEMO=False):
-            self.assertNotContains(self.client.get(reverse("accueil")), "Site de démonstration")
+            self.assertNotContains(self.client.get(reverse("aide")), "Comptes de démonstration")
 
     @override_settings(SECURE_SSL_REDIRECT=True)
     def test_redirection_https_sauf_page_de_sante(self):

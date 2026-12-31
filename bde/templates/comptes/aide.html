@@ -15,5 +15,12 @@
     <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Le vote n'est possible que pendant la plage horaire annoncée sur votre accueil. Aucun résultat n'est visible avant la clôture ; ils sont publiés par l'administration.</div></div></div>
   <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">Je suis directeur de campagne, que dois-je faire ?</button></h2>
     <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Connectez-vous avec le mot de passe temporaire fourni par l'administration (à changer immédiatement), complétez la fiche de votre liste, rédigez votre programme et soumettez-le. Il devient visible après validation et n'est plus modifiable une fois le vote ouvert.</div></div></div>
-</div></div></div>
+</div>
+{% if BDE_DEMO %}<section class="bloc mt-4"><h2>Comptes de démonstration</h2>
+  <p>Ces comptes sont réservés aux essais. N’utilisez pas cette démonstration pour une vraie élection.</p>
+  <p>Mot de passe des comptes de test <strong>Demo-Passw0rd!</strong></p>
+  <ul><li><strong>ADMIN01</strong> · administrateur</li><li><strong>DIR01</strong> · directeur de campagne</li><li><strong>ETU001</strong> · étudiant</li></ul>
+  <p>Pour essayer la création de compte, utilisez <strong>NEW01</strong> et <strong>new01@example.sn</strong>.</p>
+</section>{% endif %}
+</div></div>
 {% endblock %}

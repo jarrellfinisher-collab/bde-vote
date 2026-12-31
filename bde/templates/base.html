@@ -53,10 +53,6 @@
 </header>
 <div id="maj-disponible" class="bandeau-maj no-print" role="status" hidden>
   <span>Une nouvelle version de BDE-Vote est disponible.</span><button type="button" class="btn btn-sm btn-clair" data-mise-a-jour>Mettre à jour</button></div>
-{% if BDE_DEMO %}<div class="bandeau-demo no-print"><div class="container"><details>
-  <summary><strong>Site de démonstration</strong> · à ne pas utiliser pour une vraie élection · <span class="bandeau-demo-lien">voir les comptes de test</span></summary>
-  <p class="mb-0 pt-1">Comptes publics, mot de passe <strong>Demo-Passw0rd!</strong> : <strong>ADMIN01</strong> (administrateur), <strong>DIR01</strong> (directeur de campagne), <strong>ETU001</strong> (étudiant).
-  Pour essayer « Créer mon compte » : <strong>NEW01</strong> avec l'e-mail <strong>new01@example.sn</strong>.</p></details></div></div>{% endif %}
 {% if bandeau_election %}<div class="bandeau-election no-print"><div class="container">
   <span>Scrutin : <strong>{{ bandeau_election.titre }}</strong></span><span>{{ bandeau_election.etape_libelle }}</span>
   {% if bandeau_election.echeance %}<span>{{ bandeau_election.echeance.libelle }} <span class="compte-mini" data-countdown="{{ bandeau_election.echeance.cible|date:'c' }}">{{ bandeau_election.echeance.cible|date:"d/m/Y H:i" }}</span></span>{% endif %}
