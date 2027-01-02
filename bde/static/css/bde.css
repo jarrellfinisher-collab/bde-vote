@@ -587,3 +587,15 @@ summary { cursor: pointer; font-weight: 700; }
 @media (min-width: 576px) and (max-width: 1199.98px) {
   .entete .logo-dit-entete img { width: 92px; height: auto; max-width: 92px; }
 }
+
+/* Dimensions propres au titre et aux statistiques de la liste des élections. */
+.titre-liste-elections h1 { font-size: clamp(1.75rem, 2.2vw, 2rem); }
+.titre-liste-elections { padding-block: 1.5rem 1.25rem; }
+.chiffres-elections > div { padding: 1rem 1.25rem; }
+.chiffres-elections .valeur { font-size: 2rem; }
+.chiffres-elections { margin-bottom: 1.5rem !important; }
+@media (max-width: 767.98px) {
+  .titre-liste-elections { padding-block: 1rem; }
+  .chiffres-elections > div { padding: .75rem; }
+  .chiffres-elections .valeur { font-size: 1.75rem; }
+}
