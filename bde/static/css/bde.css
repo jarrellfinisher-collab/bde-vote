@@ -571,3 +571,19 @@ summary { cursor: pointer; font-weight: 700; }
   .entete .logo-dit-entete img { height: 25px; max-width: 70px; }
   .entete .menu-libelle { display: none; }
 }
+
+/* Les deux marques gardent leurs proportions à chaque largeur. */
+@media (min-width: 1200px) {
+  .entete { padding-block: .7rem; }
+  .entete > .container { max-width: min(94vw, 1600px); }
+  .entete .navbar-brand { font-size: 1.25rem; gap: .6rem; }
+  .entete .navbar-brand img { width: 29px; height: 29px; }
+  .entete .logo-dit-entete img { width: 110px; height: auto; max-width: 110px; }
+  .entete .nav-link { font-size: 1.05rem; padding-inline: .85rem; }
+  .entete .identite { font-size: .875rem; }
+  .entete .identite strong { font-size: 1rem; }
+  .entete .actions-navigation .btn { font-size: .95rem; padding: .55rem 1rem; }
+}
+@media (min-width: 576px) and (max-width: 1199.98px) {
+  .entete .logo-dit-entete img { width: 92px; height: auto; max-width: 92px; }
+}
